@@ -1,7 +1,8 @@
 # Seguimiento del TFG (fases, horas, riesgos, decisiones)
 
 > **Memoria de trabajo** + fuente para el capítulo de metodología de la memoria y el Gantt. Actualízalo al cerrar cada
-> sesión relevante. Última actualización: **2026-12-15** (subida de Angular a la 21, #3, a la espera de PR; estado de fases revisado).
+> sesión relevante. Última actualización: **2026-12-15** (subida de Angular a la 21, #3, a la espera de PR; estado de fases revisado; reserva online
+> rota en la versión Firebase, ver riesgos).
 
 > **Repositorio del TFG:** [`codeurjc-students/2026-daviweb-alvaro`](https://github.com/codeurjc-students/2026-daviweb-alvaro)
 > — commit inicial `a2109d5`. Historial previo (206 commits) en el repo público
@@ -106,6 +107,7 @@ Gantt sin explicación de las desviaciones no dice nada.
 | **La defensa depende de convocatorias oficiales de la URJC**, no es una fecha elegible | Medio | Consultar el calendario de convocatorias antes de comprometer la fecha de la Fase 7; el README ya la marca como orientativa. |
 | **Soporte técnico limitado del tutor en Node/NestJS/Mongo** (stack alternativo) | Alto | Tests sólidos + docs + este asistente + comunidad. Preparar dudas concretas para tutorías. |
 | Concurrencia de reservas (doble booking) | Alto | Transacciones Mongo / índice único `{tenantId,barberId,startAt}`. |
+| **Reserva online rota en la versión Firebase** (detectado el 2026-12-15). Las reglas de Firestore rechazan que un usuario sin sesión cree huecos reservados (`reservedSlots`), incluso con el `appointmentId` de una cita real, y la reserva siempre necesita crear al menos uno: ninguna se completa. El último hueco guardado en `development` es del 30 sep. No lo causa el código (falla igual en `main` y en `upgrade-angular`, y el flujo de reserva no ha cambiado desde entonces). Las reglas viven solo en la consola de Firebase, sin versionar. No se ha comprobado si se rechaza también la cita: probarlo dispara el SMS (`enableSms` activo en `development`). Si se acepta, cada intento deja una cita huérfana y envía el SMS | Alto | No se arregla en las reglas mientras ninguna peluquería real use Firebase: la capa se sustituye en la Fase 3. El backend crea la cita y sus huecos **en una sola transacción, validando en el servidor** (hoy son escrituras sueltas desde el navegador, el origen de las citas huérfanas y del riesgo de doble reserva). Mientras tanto: revisar el historial de reglas en la consola y borrar las citas huérfanas desde el panel. |
 | Alcance grande del SaaS vs tiempo del TFG | Medio | Priorizar por fases (básica→intermedia→avanzada); no reimplementar todo a la vez. |
 | SSR complica la imagen Docker única | Medio | Servir SPA compilada desde Nest para el artefacto; decidir en Fase 3. |
 | **Kubernetes es la optativa más cara en tiempo** (2 pts) y cae en el mes más corto (Fase 4, nov) junto con el panel de administración y los gráficos | Alto | Preparar el terreno en Fase 3 (imagen no-root, `/api/v1/health`, config 100 % por env) para que Fase 4 sea solo escribir manifiestos. Si aprieta: desplegar a mano en Fase 4 y dejar el **CD automatizado** (1 pt, prescindible) para Fase 5. |
