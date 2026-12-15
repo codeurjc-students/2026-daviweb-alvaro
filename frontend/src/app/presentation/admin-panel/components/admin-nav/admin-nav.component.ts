@@ -1,8 +1,8 @@
 // admin-nav.component.ts (ACTUALIZADO)
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/common';
 
-export type AdminTab = 'gallery' | 'services' | 'info' | 'appointment' | 'blacklist';
+export type AdminTab =
+  'gallery' | 'services' | 'info' | 'appointment' | 'blacklist';
 
 interface NavTab {
   id: AdminTab;
@@ -13,9 +13,9 @@ interface NavTab {
 @Component({
   selector: 'app-admin-nav',
   standalone: true,
-  imports: [CommonModule],
-  templateUrl: "./admin-nav.component.html",
-  styleUrls: ['./admin-nav.component.scss']
+  imports: [],
+  templateUrl: './admin-nav.component.html',
+  styleUrls: ['./admin-nav.component.scss'],
 })
 export class AdminNavComponent {
   @Input() activeTab: AdminTab = 'gallery';
@@ -28,7 +28,7 @@ export class AdminNavComponent {
     { id: 'services', icon: 'bi bi-scissors', label: 'Servicios y Precios' },
     { id: 'info', icon: 'bi bi-info-circle', label: 'Información General' },
     { id: 'appointment', icon: 'bi bi-calendar-event', label: 'Citas' },
-    { id: 'blacklist', icon: 'bi bi-shield-lock', label: 'Lista Negra' }
+    { id: 'blacklist', icon: 'bi bi-shield-lock', label: 'Lista Negra' },
   ];
 
   onTabChange(tab: AdminTab): void {

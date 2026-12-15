@@ -1,7 +1,7 @@
 // barbers-info.component.ts
 import { Component, inject, signal } from '@angular/core';
 import { BarberDisplay, BarberSettings } from '@domain/index';
-import { CommonModule, ViewportScroller } from '@angular/common';
+import { ViewportScroller } from '@angular/common';
 import { BookingPreselectionService } from '../shared/booking-preselection.service';
 import { effect } from '@angular/core';
 import { BusinessStateService } from '@presentation/shared/business-state.service';
@@ -11,7 +11,7 @@ import { BusinessStateService } from '@presentation/shared/business-state.servic
   templateUrl: './barbers-info.component.html',
   styleUrls: ['./barbers-info.component.scss'],
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
 })
 export class BarbersInfoComponent {
   private businessState = inject(BusinessStateService);
@@ -46,8 +46,8 @@ export class BarbersInfoComponent {
           index === 0,
           this.getRandomSpecialty(),
           this.getRandomExperience(),
-          this.getRandomDescription(barber.name)
-        )
+          this.getRandomDescription(barber.name),
+        ),
     );
 
     this.loading.set(false);

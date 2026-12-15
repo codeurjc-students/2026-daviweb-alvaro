@@ -8,7 +8,7 @@ import {
 } from '@angular/core';
 import { Service, ServiceCategory } from '@domain/services';
 import { effect } from '@angular/core';
-import { CommonModule, ViewportScroller } from '@angular/common';
+import { ViewportScroller } from '@angular/common';
 import { BookingPreselectionService } from '@presentation/shared/booking-preselection.service';
 import { BusinessStateService } from '@presentation/shared/business-state.service';
 
@@ -18,7 +18,7 @@ import { BusinessStateService } from '@presentation/shared/business-state.servic
   styleUrls: ['./services-info.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
 })
 export class ServicesInfoComponent {
   private businessState = inject(BusinessStateService);
@@ -57,7 +57,7 @@ export class ServicesInfoComponent {
         name: categoryName,
         icon: this.getCategoryIcon(categoryName),
         services: services,
-      })
+      }),
     );
 
     // Orden lógico deseado
@@ -157,7 +157,7 @@ export class ServicesInfoComponent {
           total = mod.segments.reduce(
             (acc: number, seg: any) =>
               acc + (seg.duration || 0) + (seg.breakAfter || 0),
-            0
+            0,
           );
         } else if (typeof mod.time === 'number') {
           total = mod.time;
@@ -169,7 +169,7 @@ export class ServicesInfoComponent {
       const active =
         service.timeSegments?.reduce(
           (acc, seg) => acc + (seg.duration || 0),
-          0
+          0,
         ) || 0;
       return active || null;
     }
@@ -186,7 +186,7 @@ export class ServicesInfoComponent {
           total = mod.segments.reduce(
             (acc: number, seg: any) =>
               acc + (seg.duration || 0) + (seg.breakAfter || 0),
-            0
+            0,
           );
         } else if (typeof mod.time === 'number') {
           total = mod.time;
@@ -199,7 +199,7 @@ export class ServicesInfoComponent {
       const total =
         service.timeSegments?.reduce(
           (acc, seg) => acc + (seg.duration || 0) + (seg.breakAfter || 0),
-          0
+          0,
         ) || 0;
       return total || null;
     }

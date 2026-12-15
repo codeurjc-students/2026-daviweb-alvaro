@@ -4,9 +4,10 @@ import {
   signal,
   ViewChild,
   OnDestroy,
-  inject, OnInit,
+  inject,
+  OnInit,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 
 import { GalleryPhoto, PhotoType } from '@domain/gallery';
@@ -25,7 +26,7 @@ import { getErrorMessage } from '@domain/shared/utils/error.utils';
 @Component({
   selector: 'app-gallery-management',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './gallery-management.component.html',
   styleUrls: ['./gallery-management.component.scss'],
 })
@@ -154,7 +155,7 @@ export class GalleryManagementComponent implements OnDestroy, OnInit {
 
     const fileName = this.selectedFile.name.replace(
       /\.(jpe?g|png|webp)$/i,
-      '.webp'
+      '.webp',
     );
     const photoEntity = new GalleryPhoto(fileName, fileName, PhotoType.GALLERY);
 
@@ -163,7 +164,7 @@ export class GalleryManagementComponent implements OnDestroy, OnInit {
 
       const { task } = await this.uploadPhotoUseCase.execute(
         this.selectedFile,
-        photoEntity
+        photoEntity,
       );
 
       // Monitorizar progreso
@@ -200,7 +201,7 @@ export class GalleryManagementComponent implements OnDestroy, OnInit {
 
   async deleteImage(index: number) {
     const confirmed = await this.toast.confirm(
-      '¿Estás seguro de que deseas eliminar esta imagen?'
+      '¿Estás seguro de que deseas eliminar esta imagen?',
     );
 
     if (!confirmed) return;
@@ -214,12 +215,12 @@ export class GalleryManagementComponent implements OnDestroy, OnInit {
 
       // Actualizar estado local
       this.galleryPhotos.update((photos) =>
-        photos.filter((_, i) => i !== index)
+        photos.filter((_, i) => i !== index),
       );
 
       // Actualizar estado de carga de imágenes
       this.imageLoadStates.update((states) =>
-        states.filter((_, i) => i !== index)
+        states.filter((_, i) => i !== index),
       );
 
       this.toast.success('Foto eliminada con éxito');
@@ -238,7 +239,7 @@ export class GalleryManagementComponent implements OnDestroy, OnInit {
 
     let newName = await this.toast.prompt(
       'Introduzca un nuevo nombre para la imagen',
-      photo.displayName
+      photo.displayName,
     );
 
     if (newName === null) {
@@ -255,7 +256,10 @@ export class GalleryManagementComponent implements OnDestroy, OnInit {
 
     // Solo cambiamos el name visible
     try {
-      const updatedPhoto = await this.renamePhotoUseCase.execute(photo, newName);
+      const updatedPhoto = await this.renamePhotoUseCase.execute(
+        photo,
+        newName,
+      );
 
       this.galleryPhotos.update((photos) => {
         const clone = [...photos];

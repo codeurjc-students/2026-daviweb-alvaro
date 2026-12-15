@@ -7,7 +7,7 @@ import {
   ElementRef,
   AfterViewInit,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { HourSelectorComponent } from './hour-selector/hour-selector.component';
 import { BookingFormComponent } from './booking-form/booking-form.component';
@@ -29,12 +29,7 @@ import { firstValueFrom } from 'rxjs';
 @Component({
   selector: 'app-calendar-selector',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    HourSelectorComponent,
-    BookingFormComponent,
-  ],
+  imports: [FormsModule, HourSelectorComponent, BookingFormComponent],
   templateUrl: './calendar-selector.component.html',
   styleUrls: ['./calendar-selector.component.scss'],
 })
@@ -49,7 +44,6 @@ export class CalendarSelectorComponent implements AfterViewInit {
   public selectedMonth = signal(new Date().getMonth());
   public showPicker = signal(false);
   public slotCapacity = signal<Map<string, number>>(new Map());
-
 
   public selectedDate = signal<Date | null>(null);
   public selectedHour = signal<string | null>(null);
@@ -113,11 +107,11 @@ export class CalendarSelectorComponent implements AfterViewInit {
   });
 
   public barbers = computed(
-    () => this.businessState.barberSettings()?.barbers ?? []
+    () => this.businessState.barberSettings()?.barbers ?? [],
   );
 
   public allowBarberSelection = computed(
-    () => this.businessState.barberSettings()?.barberSelection ?? false
+    () => this.businessState.barberSettings()?.barberSelection ?? false,
   );
 
   public currentView = computed(() => {
@@ -241,7 +235,7 @@ export class CalendarSelectorComponent implements AfterViewInit {
         data.barberName, // Legacy barber field
         data.barberId,
         data.barberName,
-        data.hairLength || undefined
+        data.hairLength || undefined,
       );
 
       await this.addAppointmentUseCase.execute(appointment);
@@ -252,7 +246,9 @@ export class CalendarSelectorComponent implements AfterViewInit {
       this.selectedHour.set(null);
     } catch (error) {
       console.error('Error creating appointment:', error);
-      this.toast.error(`Error al intentar crear la reserva: ${error instanceof Error ? error.message : 'Desconocido'}`);
+      this.toast.error(
+        `Error al intentar crear la reserva: ${error instanceof Error ? error.message : 'Desconocido'}`,
+      );
     } finally {
       this.isSubmitting.set(false);
     }

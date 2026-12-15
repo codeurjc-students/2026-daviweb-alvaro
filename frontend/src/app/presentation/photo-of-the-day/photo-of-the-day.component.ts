@@ -1,8 +1,4 @@
-import {
-  CommonModule,
-  isPlatformBrowser,
-  NgOptimizedImage,
-} from '@angular/common';
+import { isPlatformBrowser, NgOptimizedImage } from '@angular/common';
 import {
   Component,
   OnDestroy,
@@ -20,7 +16,7 @@ import { SaasConfigService } from 'src/app/config/saas-config.service';
   selector: 'app-photo-of-the-day',
   templateUrl: './photo-of-the-day.component.html',
   styleUrls: ['./photo-of-the-day.component.scss'],
-  imports: [CommonModule, NgOptimizedImage],
+  imports: [NgOptimizedImage],
 })
 export class PhotoOfTheDayComponent implements OnDestroy {
   private businessState = inject(BusinessStateService);
@@ -75,28 +71,28 @@ export class PhotoOfTheDayComponent implements OnDestroy {
         'fallback-1',
         'https://images.unsplash.com/photo-1621605815971-fbc98d665033?ixlib=rb-4.0.3&auto=format&fit=crop&w=755&h=500&q=80',
         true,
-        PhotoType.GALLERY
+        PhotoType.GALLERY,
       ),
       new GalleryPhoto(
         'Afeitado con navaja – Cliente: Marco S.',
         'fallback-2',
         'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=755&h=500&q=80',
         true,
-        PhotoType.GALLERY
+        PhotoType.GALLERY,
       ),
       new GalleryPhoto(
         'Corte texturizado – Cliente: Antonio G.',
         'fallback-3',
         'https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&auto=format&fit=crop&w=755&h=500&q=80',
         true,
-        PhotoType.GALLERY
+        PhotoType.GALLERY,
       ),
       new GalleryPhoto(
         'Estilo vintage – Cliente: Raúl M.',
         'fallback-4',
         'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=755&h=500&q=80',
         true,
-        PhotoType.GALLERY
+        PhotoType.GALLERY,
       ),
     ];
 

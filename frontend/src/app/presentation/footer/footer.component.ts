@@ -1,15 +1,15 @@
-import { CommonModule, ViewportScroller } from "@angular/common";
-import { ChangeDetectionStrategy, Component, inject } from "@angular/core";
-import { RouterLink } from "@angular/router";
-import { BusinessStateService } from "@presentation/shared/business-state.service";
-import { ScrollService } from "@presentation/shared/scroll.service";
-import { SaasConfigService } from "src/app/config/saas-config.service";
+import { ViewportScroller } from '@angular/common';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { BusinessStateService } from '@presentation/shared/business-state.service';
+import { ScrollService } from '@presentation/shared/scroll.service';
+import { SaasConfigService } from 'src/app/config/saas-config.service';
 @Component({
-  selector: "app-footer",
-  templateUrl: "./footer.component.html",
-  styleUrls: ["./footer.component.scss"],
+  selector: 'app-footer',
+  templateUrl: './footer.component.html',
+  styleUrls: ['./footer.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, CommonModule]
+  imports: [RouterLink],
 })
 export class FooterComponent {
   private viewportScroller = inject(ScrollService);

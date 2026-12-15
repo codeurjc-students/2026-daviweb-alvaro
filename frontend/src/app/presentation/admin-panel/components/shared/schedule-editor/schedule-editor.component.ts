@@ -1,14 +1,14 @@
 import { Component, input, output, linkedSignal } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { ScheduleDayDTO, IntervalDTO } from '@domain/index';
 
 @Component({
   selector: 'app-schedule-editor',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './schedule-editor.component.html',
-  styleUrls: ['./schedule-editor.component.scss']
+  styleUrls: ['./schedule-editor.component.scss'],
 })
 export class ScheduleEditorComponent {
   // Inputs
