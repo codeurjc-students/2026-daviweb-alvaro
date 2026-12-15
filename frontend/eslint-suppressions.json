@@ -1,4 +1,9 @@
 {
+  "src/app/application/appointments/add-appointment.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 3
+    }
+  },
   "src/app/application/appointments/appointment-action.service.ts": {
     "@typescript-eslint/no-explicit-any": {
       "count": 1
@@ -7,7 +12,185 @@
       "count": 5
     }
   },
+  "src/app/application/appointments/delete-appointment.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/appointments/get-appointment-by-date-range.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/appointments/get-appointment-by-id.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/appointments/get-appointments-by-date.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/appointments/get-appointments.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/appointments/strategies/barber-booking.strategy.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 4
+    }
+  },
+  "src/app/application/appointments/strategies/booking-strategy.factory.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 2
+    }
+  },
+  "src/app/application/appointments/strategies/global-booking.strategy.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 3
+    }
+  },
+  "src/app/application/appointments/update-appointment.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/business-info/barbers/add-barber.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/business-info/barbers/edit-barber.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/business-info/barbers/get-barber-settings.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/business-info/barbers/remove-barber.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/business-info/barbers/update-barber-settings.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/business-info/contact/get-contact-info.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/business-info/contact/update-contact-info.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/exceptions/add-exception.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/exceptions/delete-exception.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/exceptions/get-exceptions.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/exceptions/update-exception.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/get-schedule.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/slots/add-slot.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/slots/delete-slot.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/slots/get-available-slots-for-day.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/slots/get-slots.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/business/schedule/update-schedule.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/gallery/delete-photo.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/gallery/get-photos.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/gallery/rename-photo.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/gallery/upload-photo.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/services/create-service.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/services/delete-service.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/services/get-services.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/application/services/update-service.use-case.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    }
+  },
+  "src/app/config/saas-config.service.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 2
+    }
+  },
   "src/app/config/tenant.service.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 4
+    },
     "no-console": {
       "count": 6
     }
@@ -301,6 +484,9 @@
     }
   },
   "src/app/presentation/shared/alert/alert.service.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    },
     "@typescript-eslint/no-explicit-any": {
       "count": 1
     },
@@ -344,6 +530,9 @@
     }
   },
   "src/app/presentation/shared/scroll.service.ts": {
+    "@angular-eslint/prefer-inject": {
+      "count": 1
+    },
     "no-console": {
       "count": 1
     }
