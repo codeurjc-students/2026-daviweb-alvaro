@@ -1,10 +1,12 @@
 # Estado vs rúbrica (gap analysis vivo)
 
 > **Memoria de trabajo del proyecto.** Léelo al empezar cada sesión para orientarte barato; **actualízalo al terminar**.
-> Estados: ❌ no hecho · 🟡 parcial / en curso · ✅ hecho. Última actualización: **2026-10-31** (primera entidad sobre MongoDB, issues #5 y #7).
+> Estados: ❌ no hecho · 🟡 parcial / en curso · ✅ hecho. Última actualización: **2026-12-15** (subida de Angular a la 21, #3, a la espera de PR).
 > Fase en curso: **2 — repositorio, pruebas, CI y subida de Angular** (objetivo original 30 sep, replanificado al
-> **18 oct 2026**, también superado). Hecho: backlog (#2-#13), monorepo (#2), backend NestJS base (#4) y primera
-> entidad `services` sobre MongoDB con sus pruebas (#5, #7).
+> **18 oct 2026**, también superado). En `main`: backlog (#2-#13), monorepo (#2), backend NestJS base (#4), entidad
+> `services` sobre MongoDB con sus pruebas (#5, #7), OpenAPI (#6), pruebas del front (#8), linter (#9), CI (#10) y
+> Docker (#11). La subida de Angular (#3) está hecha en la rama `upgrade-angular`, a la espera de PR. Para cerrar la
+> fase quedan #12 y #13.
 
 ## Resumen rápido
 El SaaS funcional está muy avanzado (Angular + Firebase), pero **el TFG exige lo que aún no hay**: backend propio
@@ -36,7 +38,7 @@ que ya se cumplen requisitos "difíciles" (algoritmo avanzado, tecnología compl
 ## Optativas elegidas
 | Parte | Pts | Fase | Estado | Notas |
 |---|---|---|---|---|
-| **Modernización de Angular** (última estable + signals, nuevo control de flujo, `inject()`) | — | 2-3 | ❌ | **Compensación acordada** por partir de app preexistente. No puntúa como optativa de rúbrica, pero es trabajo nuevo evaluable y argumento de memoria. Hoy Angular 19 congelado desde feb-2026. Subida de versión en Fase 2 (#3); adopción de APIs modernas en Fase 3 (ADR 16). |
+| **Modernización de Angular** (última estable + signals, nuevo control de flujo, `inject()`) | — | 2-3 | 🟡 | **Compensación acordada** por partir de app preexistente. No puntúa como optativa de rúbrica, pero es trabajo nuevo evaluable y argumento de memoria. **Subida hecha (#3), a la espera de PR: Angular 19 → 21** (19→20→21, un major cada vez; la 22 se sube al retirar `@angular/fire`, ADR 18). La migración de Angular 21 ya convirtió las plantillas al nuevo control de flujo. Faltan en Fase 3 (ADR 16): `inject()` (51 inyecciones por constructor en 39 ficheros, rastreadas por la regla `prefer-inject` en la línea base de ESLint) y signals. Al adoptar signals, retirar `provideZoneChangeDetection()`, que la migración añadió en `main.ts` y `main.server.ts` porque Angular 21 funciona sin zone.js por defecto. |
 | Pruebas unit + integración | 2 | 2→ | 🟡 | **Backend:** 20 unitarias (service con repositorio simulado, validaciones) + 24 de integración/e2e contra `mongodb-memory-server` (paginación, 400, 404, aislamiento entre tenants, `Location`); informe de cobertura con `npm run test:cov`. **Front (#8):** Karma + Jasmine en Chrome headless (`npm run test:ci`), 15 tests: caso de uso `CreateServiceUseCase`, componente `CustomAlertComponent`, `TimeUtils` y el *value object* `Email`. Falta cubrir `application/` y `domain/` más a fondo en Fase 3. |
 | Responsive móvil | 1 | 3 | 🟡 | App ya mobile-first; validar y documentar. |
 | **Despliegue con Kubernetes en la nube** | 2 | 4 | ❌ | **Plataforma pactada con la tutoría desde el planteamiento del TFG**, no elegida sobre la marcha. Pendiente: elegir proveedor de clúster (y confirmar si la URJC da créditos cloud), dominio + DNS wildcard, manifiestos en `k8s/` (Kustomize), Ingress NGINX + cert-manager, Mongo `StatefulSet`+PVC o gestionado. Clúster en pie **antes del 30 nov** (la release 0.2 debe estar desplegada). |
@@ -47,7 +49,7 @@ que ya se cumplen requisitos "difíciles" (algoritmo avanzado, tecnología compl
 | Aspecto | Estado | Notas |
 |---|---|---|
 | Código/comentarios en inglés | 🟡 | Revisar; hay algo de español en logs/console. |
-| Linter + Prettier | ✅ | Backend: oxlint (`no-explicit-any` y `no-console` en error) + Prettier. Front: angular-eslint 19 con `any`/`console` prohibidos; las 260 infracciones heredadas (96 `console`, 48 `any`…) se rastrean en `frontend/eslint-suppressions.json` y solo pueden bajar. Prettier compartido; el front aún no está reformateado. |
+| Linter + Prettier | ✅ | Backend: oxlint (`no-explicit-any` y `no-console` en error) + Prettier. Front: angular-eslint 19 con `any`/`console` prohibidos; las 260 infracciones heredadas (96 `console`, 48 `any`…) se rastrean en `frontend/eslint-suppressions.json` y solo pueden bajar. Única subida justificada: angular-eslint 21 (#3) estrena `prefer-inject`, que añade 51 supresiones de código ya existente (253 → 304) y marca exactamente lo que hay que migrar a `inject()` en Fase 3. Prettier compartido; el front aún no está reformateado. |
 | Sin `console.log` (logging lib) | 🟡 | Funciones usan emojis en logs; cambiar a logger. |
 | Capas desacopladas | ✅ | Clean Architecture ya aplicada. |
 | Docker / Compose | ✅ | `backend/Dockerfile` multi-etapa (Node 24 alpine, usuario `node`, solo dependencias de producción) y `docker-compose.yml` en la raíz con backend + `mongo:8.2` (volumen con nombre, *healthcheck*). Configuración solo por variables de entorno (`.env.example`). `/api/v1/health` responde en el contenedor (requisito de las *probes* de K8s). Falta el frontend en Compose (decisión SSR/Nest en Fase 3). |
