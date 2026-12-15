@@ -15,7 +15,6 @@ import {
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { CommonModule } from '@angular/common';
 
 import { BusinessStateService } from '@presentation/shared/business-state.service';
 import { BookingPreselectionService } from '@presentation/shared/booking-preselection.service';
@@ -30,7 +29,7 @@ import { AlertService } from '@presentation/shared/alert/alert.service';
 @Component({
   selector: 'app-booking-form',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterLink, PhoneInputComponent],
+  imports: [FormsModule, ReactiveFormsModule, RouterLink, PhoneInputComponent],
   templateUrl: './booking-form.component.html',
   styleUrls: ['./booking-form.component.scss'],
 })
@@ -78,16 +77,17 @@ export class BookingFormComponent {
 
   public selectedServiceId = toSignal(
     this.bookingForm.controls.serviceId.valueChanges,
-    { initialValue: '' }
+    { initialValue: '' },
   );
   public hairLength = toSignal(
     this.bookingForm.controls.hairLength.valueChanges,
-    { initialValue: 'medium' }
+    { initialValue: 'medium' },
   );
 
   // Signals
   private preselection = toSignal(this.preselectionService.preselection$, {
-    initialValue: {} as import('@presentation/shared/booking-preselection.service').BookingPreselection,
+    initialValue:
+      {} as import('@presentation/shared/booking-preselection.service').BookingPreselection,
   });
 
   // Computed
@@ -99,7 +99,7 @@ export class BookingFormComponent {
     if (!startTime || !slots.length || !allServices.length) return [];
 
     return allServices.filter((service) =>
-      this.doesServiceFit(service, startTime, slots)
+      this.doesServiceFit(service, startTime, slots),
     );
   });
 
@@ -126,7 +126,7 @@ export class BookingFormComponent {
         new Date(dateStr),
         time,
         service,
-        length as any
+        length as any,
       );
     });
   });
@@ -148,15 +148,18 @@ export class BookingFormComponent {
       if (services.length > 0 && preselection.serviceName) {
         // Verificar si el servicio preseleccionado está disponible para esta hora
         const isAvailable = services.some(
-          (s) => s.name === preselection.serviceName
+          (s) => s.name === preselection.serviceName,
         );
 
         if (isAvailable) {
           // Usamos patchValue con emitEvent: false para evitar bucles si fuera necesario,
           // aunque aquí queremos que se disparen los signals derivados
           // Solo actualizamos si es diferente para no molestar si el usuario ya lo tiene
-          if (this.bookingForm.get('serviceId')?.value !== preselection.serviceName) {
-             this.bookingForm.patchValue({
+          if (
+            this.bookingForm.get('serviceId')?.value !==
+            preselection.serviceName
+          ) {
+            this.bookingForm.patchValue({
               serviceId: preselection.serviceName,
             });
           }
@@ -166,7 +169,7 @@ export class BookingFormComponent {
       if (preselection.barberName && this.allowBarberSelection()) {
         const barberIdCtrl = this.bookingForm.get('barberId');
         const matchingBarber = this.barbers().find(
-          (b) => b.name === preselection.barberName
+          (b) => b.name === preselection.barberName,
         );
 
         // El control guarda IDs (o 'anyone'), no nombres.
@@ -204,7 +207,7 @@ export class BookingFormComponent {
         const isBlocked = await this.isBlockedUseCase.execute(val.phone);
         if (isBlocked) {
           await this.alertService.error(
-            'Este número de teléfono está bloqueado y no puede realizar reservas. Por favor, contacte con nosotros para más información.'
+            'Este número de teléfono está bloqueado y no puede realizar reservas. Por favor, contacte con nosotros para más información.',
           );
           return;
         }
@@ -269,7 +272,7 @@ export class BookingFormComponent {
   private doesServiceFit(
     service: Service,
     startTime: string,
-    availableSlots: string[]
+    availableSlots: string[],
   ): boolean {
     const startMinutes = TimeUtils.timeToMinutes(startTime);
 
@@ -305,7 +308,7 @@ export class BookingFormComponent {
   handleImageError(event: any, fallbackSrc: string) {
     const img = event.target as HTMLImageElement;
     if (img.src !== window.location.origin + '/' + fallbackSrc) {
-       img.src = fallbackSrc;
+      img.src = fallbackSrc;
     }
   }
 }

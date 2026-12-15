@@ -15,48 +15,101 @@
       <!-- Imagen del servicio -->
       <div class="image-upload-section">
         <label>Imagen del Servicio</label>
-        <div class="upload-area" (click)="fileInput.click()" [class.has-image]="selectedFile || imagePreviewUrl"
-             [style.background-image]="imagePreviewUrl ? 'url(' + imagePreviewUrl + ')' : null">
+        <div
+          class="upload-area"
+          (click)="fileInput.click()"
+          [class.has-image]="selectedFile || imagePreviewUrl"
+          [style.background-image]="
+            imagePreviewUrl ? 'url(' + imagePreviewUrl + ')' : null
+          "
+        >
           <div class="upload-content">
             <i class="bi bi-image"></i>
-            <p>{{ (selectedFile || imagePreviewUrl) ? 'Cambiar imagen' : 'Haz clic para añadir imagen' }}</p>
+            <p>
+              {{
+                selectedFile || imagePreviewUrl
+                  ? 'Cambiar imagen'
+                  : 'Haz clic para añadir imagen'
+              }}
+            </p>
             <small>
-              {{ selectedFile ? selectedFile.name : (imagePreviewUrl ? 'Imagen actual' : 'Formatos: JPG, PNG, WebP (máx. 5MB)') }}
+              {{
+                selectedFile
+                  ? selectedFile.name
+                  : imagePreviewUrl
+                    ? 'Imagen actual'
+                    : 'Formatos: JPG, PNG, WebP (máx. 5MB)'
+              }}
             </small>
           </div>
-          <input #fileInput type="file" accept="image/*" (change)="onFileSelected($event)" class="visually-hidden">
+          <input
+            #fileInput
+            type="file"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            class="visually-hidden"
+          />
         </div>
 
-        <div class="progress" *ngIf="uploadProgress() !== '0%'">
-          <div class="progress-bar progress-bar-striped progress-bar-animated"
-               [style.width]="uploadProgress()"></div>
-        </div>
+        @if (uploadProgress() !== '0%') {
+          <div class="progress">
+            <div
+              class="progress-bar progress-bar-striped progress-bar-animated"
+              [style.width]="uploadProgress()"
+            ></div>
+          </div>
+        }
       </div>
 
       <!-- Nombre y checkboxes -->
       <div class="form-row-inline">
         <div class="form-group">
           <label>Nombre del Servicio</label>
-          <input type="text" [(ngModel)]="newService.name" name="serviceName" placeholder="Ej: Corte de Pelo Masculino" class="form-input">
+          <input
+            type="text"
+            [(ngModel)]="newService.name"
+            name="serviceName"
+            placeholder="Ej: Corte de Pelo Masculino"
+            class="form-input"
+          />
         </div>
 
-        <div class="form-group" *ngIf="!newService.requiresHairLength">
-          <label class="checkbox-label">
-            <input type="checkbox" [ngModel]="hasBreaks()" (ngModelChange)="hasBreaks.set($event)" (click)="toggleBreaks()" name="hasBreaks">
-            <span class="checkmark">Segmentos de Tiempo (avanzado)</span>
-          </label>
-        </div>
+        @if (!newService.requiresHairLength) {
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                [ngModel]="hasBreaks()"
+                (ngModelChange)="hasBreaks.set($event)"
+                (click)="toggleBreaks()"
+                name="hasBreaks"
+              />
+              <span class="checkmark">Segmentos de Tiempo (avanzado)</span>
+            </label>
+          </div>
+        }
 
         <div class="form-group">
           <label class="checkbox-label">
-            <input type="checkbox" [(ngModel)]="newService.requiresHairLength" (change)="onRequireHairLengthChanged()" name="requiresHairLength">
+            <input
+              type="checkbox"
+              [(ngModel)]="newService.requiresHairLength"
+              (change)="onRequireHairLengthChanged()"
+              name="requiresHairLength"
+            />
             <span class="checkmark">¿Tiempo según longitud de pelo?</span>
           </label>
         </div>
 
         <div class="form-group">
           <label class="checkbox-label">
-            <input type="checkbox" [ngModel]="useHourRange()" (ngModelChange)="useHourRange.set($event)" (change)="onHourRangeToggle()" name="useHourRange">
+            <input
+              type="checkbox"
+              [ngModel]="useHourRange()"
+              (ngModelChange)="useHourRange.set($event)"
+              (change)="onHourRangeToggle()"
+              name="useHourRange"
+            />
             <span class="checkmark">Limitar por horario</span>
           </label>
         </div>
@@ -67,208 +120,425 @@
         <label>Tiempo del Servicio</label>
 
         <!-- Modo simple -->
-        <div class="simple-time" *ngIf="!hasBreaks() && !newService.requiresHairLength">
-          <div class="time-input-simple">
-            <div class="input-with-buttons">
-              <label>Duración total del servicio</label>
-              <div class="number-controls">
-                <button type="button" class="btn-decrease" (click)="removeTimeSegment(0)" [disabled]="newService.timeSegments[0].duration <= 15">
-                  <i class="bi bi-dash"></i>
-                </button>
-                <input type="number" [(ngModel)]="newService.timeSegments[0].duration" name="totalDuration" min="15" step="15" class="form-input duration-input">
-                <button type="button" class="btn-increase" (click)="addTimeSegment()">
-                  <i class="bi bi-plus"></i>
-                </button>
-                <span class="input-suffix">minutos</span>
+        @if (!hasBreaks() && !newService.requiresHairLength) {
+          <div class="simple-time">
+            <div class="time-input-simple">
+              <div class="input-with-buttons">
+                <label>Duración total del servicio</label>
+                <div class="number-controls">
+                  <button
+                    type="button"
+                    class="btn-decrease"
+                    (click)="removeTimeSegment(0)"
+                    [disabled]="newService.timeSegments[0].duration <= 15"
+                  >
+                    <i class="bi bi-dash"></i>
+                  </button>
+                  <input
+                    type="number"
+                    [(ngModel)]="newService.timeSegments[0].duration"
+                    name="totalDuration"
+                    min="15"
+                    step="15"
+                    class="form-input duration-input"
+                  />
+                  <button
+                    type="button"
+                    class="btn-increase"
+                    (click)="addTimeSegment()"
+                  >
+                    <i class="bi bi-plus"></i>
+                  </button>
+                  <span class="input-suffix">minutos</span>
+                </div>
               </div>
             </div>
+            <small class="help-text"
+              >Tiempo total que ocupará la cita en el calendario</small
+            >
           </div>
-          <small class="help-text">Tiempo total que ocupará la cita en el calendario</small>
-        </div>
+        }
 
         <!-- Modo avanzado -->
-        <div class="advanced-time" *ngIf="hasBreaks() && !newService.requiresHairLength">
-          <div class="segments-header">
-            <h4>Segmentos del servicio</h4>
-            <button type="button" class="btn-add-segment" (click)="addTimeSegment()">
-              <i class="bi bi-plus-circle"></i> Añadir segmento
-            </button>
-          </div>
-
-          <div class="time-segments">
-            <div class="time-segment-card" *ngFor="let segment of newService.timeSegments; let i = index; let last = last">
-              <div class="segment-header">
-                <div class="segment-number"><i class="bi bi-clock"></i> Segmento {{ i + 1 }}</div>
-                <button type="button" class="btn-remove-segment" (click)="removeTimeSegment(i)" *ngIf="newService.timeSegments.length > 1">
-                  <i class="bi bi-x"></i>
-                </button>
-              </div>
-              <div class="segment-fields">
-                <div class="form-group compact">
-                  <label>Duración</label>
-                  <div class="number-input">
-                    <input type="number" [(ngModel)]="segment.duration" [name]="'segmentDuration' + i" min="15" step="5" class="form-input small">
-                    <span class="suffix">min</span>
-                  </div>
-                </div>
-                <div class="form-group compact" *ngIf="!last">
-                  <label>Pausa después</label>
-                  <div class="number-input">
-                    <input type="number" [(ngModel)]="segment.breakAfter" [name]="'segmentBreak' + i" min="0" step="5" class="form-input small">
-                    <span class="suffix">min</span>
-                  </div>
-                  <small>Tiempo de espera para otros clientes</small>
-                </div>
-                <div class="form-group compact" *ngIf="last">
-                  <label>Pausa final</label>
-                  <div class="number-input disabled">
-                    <input type="number" value="0" disabled class="form-input small">
-                    <span class="suffix">min</span>
-                  </div>
-                  <small>No hay pausa después del último segmento</small>
-                </div>
-              </div>
+        @if (hasBreaks() && !newService.requiresHairLength) {
+          <div class="advanced-time">
+            <div class="segments-header">
+              <h4>Segmentos del servicio</h4>
+              <button
+                type="button"
+                class="btn-add-segment"
+                (click)="addTimeSegment()"
+              >
+                <i class="bi bi-plus-circle"></i> Añadir segmento
+              </button>
             </div>
-          </div>
-        </div>
-
-        <!-- Resumen de tiempo -->
-        <div class="time-summary" *ngIf="(!newService.requiresHairLength && (newService.timeSegments.length) <= 1) || newService.computeTotalTime() > 0">
-          <div class="summary-card">
-            <div class="summary-item" *ngIf="!newService.requiresHairLength && (!hasBreaks() || (newService.timeSegments.length) <= 1)">
-              <span class="label">Tiempo total:</span>
-              <span class="value">{{ newService.computeTotalTime() }} min</span>
-            </div>
-
-            <div class="summary-item" *ngIf="newService.requiresHairLength">
-              <span class="label">Tiempo estimado:</span>
-              <span class="value">{{ newService.getEstimatedTimeRange() }}</span>
-            </div>
-
-            <div class="summary-item" *ngIf="(newService.computeTotalTime() - newService.getActiveTime()) > 0 && !newService.requiresHairLength">
-              <span class="label">Tiempo de pausas:</span>
-              <span class="value">{{ newService.computeTotalTime() - newService.getActiveTime() }} min</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Modificadores por longitud -->
-      <div class="hair-length-modifiers" *ngIf="newService.requiresHairLength && newService.hairLengthModifiers">
-        <h4>Tiempos según longitud de pelo</h4>
-        <div *ngFor="let length of lengths">
-          <ng-container *ngIf="newService.hairLengthModifiers[length]">
-            <div class="hair-length-row">
-              <label class="hair-length-label">{{ lengthMap[length] }}</label>
-
-              <div class="modifier-inputs">
-                <!-- Tiempo total -->
-                <div class="form-group compact" *ngIf="!((newService.hairLengthModifiers[length]?.segments?.length ?? 0) >= 1)">
-                  <label>Tiempo total (min)</label>
-                  <input type="number" [(ngModel)]="newService.hairLengthModifiers[length].time"
-                         [name]="'time_' + length" min="15" step="5" class="form-input small">
-                </div>
-
-                <!-- Segmentos -->
-                <div class="time-segments">
-                  <div class="time-segment-card" *ngFor="let seg of newService.hairLengthModifiers[length].segments ?? []; let i = index; let last = last">
-                    <div class="segment-header">
-                      <div class="segment-number"><i class="bi bi-clock"></i> Segmento {{ i + 1 }}</div>
-                      <button type="button" class="btn-remove-segment" (click)="removeHairLengthSegment(length, i)" *ngIf="(newService.hairLengthModifiers[length].segments?.length || 0) > 0">
+            <div class="time-segments">
+              @for (
+                segment of newService.timeSegments;
+                track segment;
+                let i = $index;
+                let last = $last
+              ) {
+                <div class="time-segment-card">
+                  <div class="segment-header">
+                    <div class="segment-number">
+                      <i class="bi bi-clock"></i> Segmento {{ i + 1 }}
+                    </div>
+                    @if (newService.timeSegments.length > 1) {
+                      <button
+                        type="button"
+                        class="btn-remove-segment"
+                        (click)="removeTimeSegment(i)"
+                      >
                         <i class="bi bi-x"></i>
                       </button>
-                    </div>
-                    <div class="segment-fields">
-                      <div class="form-group compact">
-                        <label>Duración</label>
-                        <div class="number-input">
-                          <input type="number" [(ngModel)]="seg.duration" [name]="'hairSegment' + length + i" min="5" step="5" class="form-input small">
-                          <span class="suffix">min</span>
-                        </div>
+                    }
+                  </div>
+                  <div class="segment-fields">
+                    <div class="form-group compact">
+                      <label>Duración</label>
+                      <div class="number-input">
+                        <input
+                          type="number"
+                          [(ngModel)]="segment.duration"
+                          [name]="'segmentDuration' + i"
+                          min="15"
+                          step="5"
+                          class="form-input small"
+                        />
+                        <span class="suffix">min</span>
                       </div>
-                      <div class="form-group compact" *ngIf="!last">
+                    </div>
+                    @if (!last) {
+                      <div class="form-group compact">
                         <label>Pausa después</label>
                         <div class="number-input">
-                          <input type="number" [(ngModel)]="seg.breakAfter" [name]="'hairSegmentBreak' + length + i" min="0" step="5" class="form-input small">
+                          <input
+                            type="number"
+                            [(ngModel)]="segment.breakAfter"
+                            [name]="'segmentBreak' + i"
+                            min="0"
+                            step="5"
+                            class="form-input small"
+                          />
                           <span class="suffix">min</span>
                         </div>
                         <small>Tiempo de espera para otros clientes</small>
                       </div>
-                      <div class="form-group compact" *ngIf="last">
+                    }
+                    @if (last) {
+                      <div class="form-group compact">
                         <label>Pausa final</label>
                         <div class="number-input disabled">
-                          <input type="number" value="0" disabled class="form-input small">
+                          <input
+                            type="number"
+                            value="0"
+                            disabled
+                            class="form-input small"
+                          />
                           <span class="suffix">min</span>
                         </div>
                         <small>No hay pausa después del último segmento</small>
                       </div>
-                    </div>
+                    }
                   </div>
                 </div>
-
-                <!-- Botón para añadir segmento -->
-                <button type="button" class="btn-add-segment" (click)="addHairLengthSegment(length)">
-                  <i class="bi bi-plus-circle"></i> Añadir segmento
-                </button>
-
-
-                <!-- Resumen de tiempo -->
-                <div class="time-summary" *ngIf="newService.hairLengthModifiers[length].segments?.length">
-                  <div class="summary-card">
-                    <div class="summary-item">
-                      <span class="label">Tiempo total:</span>
-                      <span class="value">{{ newService.computeTotalTime(length) }} min</span>
-                    </div>
-                    <div class="summary-item" *ngIf="(newService.computeTotalTime(length) - newService.getActiveTime(length)) > 0">
-                      <span class="label">Tiempo de pausas:</span>
-                      <span class="value">{{ newService.computeTotalTime(length) - newService.getActiveTime(length) }} min</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
+              }
             </div>
-          </ng-container>
-        </div>
+          </div>
+        }
+
+        <!-- Resumen de tiempo -->
+        @if (
+          (!newService.requiresHairLength &&
+            newService.timeSegments.length <= 1) ||
+          newService.computeTotalTime() > 0
+        ) {
+          <div class="time-summary">
+            <div class="summary-card">
+              @if (
+                !newService.requiresHairLength &&
+                (!hasBreaks() || newService.timeSegments.length <= 1)
+              ) {
+                <div class="summary-item">
+                  <span class="label">Tiempo total:</span>
+                  <span class="value"
+                    >{{ newService.computeTotalTime() }} min</span
+                  >
+                </div>
+              }
+              @if (newService.requiresHairLength) {
+                <div class="summary-item">
+                  <span class="label">Tiempo estimado:</span>
+                  <span class="value">{{
+                    newService.getEstimatedTimeRange()
+                  }}</span>
+                </div>
+              }
+              @if (
+                newService.computeTotalTime() - newService.getActiveTime() >
+                  0 && !newService.requiresHairLength
+              ) {
+                <div class="summary-item">
+                  <span class="label">Tiempo de pausas:</span>
+                  <span class="value"
+                    >{{
+                      newService.computeTotalTime() - newService.getActiveTime()
+                    }}
+                    min</span
+                  >
+                </div>
+              }
+            </div>
+          </div>
+        }
       </div>
+
+      <!-- Modificadores por longitud -->
+      @if (newService.requiresHairLength && newService.hairLengthModifiers) {
+        <div class="hair-length-modifiers">
+          <h4>Tiempos según longitud de pelo</h4>
+          @for (length of lengths; track length) {
+            <div>
+              @if (newService.hairLengthModifiers[length]) {
+                <div class="hair-length-row">
+                  <label class="hair-length-label">{{
+                    lengthMap[length]
+                  }}</label>
+                  <div class="modifier-inputs">
+                    <!-- Tiempo total -->
+                    @if (
+                      !(
+                        (newService.hairLengthModifiers[length]?.segments
+                          ?.length ?? 0) >= 1
+                      )
+                    ) {
+                      <div class="form-group compact">
+                        <label>Tiempo total (min)</label>
+                        <input
+                          type="number"
+                          [(ngModel)]="
+                            newService.hairLengthModifiers[length].time
+                          "
+                          [name]="'time_' + length"
+                          min="15"
+                          step="5"
+                          class="form-input small"
+                        />
+                      </div>
+                    }
+                    <!-- Segmentos -->
+                    <div class="time-segments">
+                      @for (
+                        seg of newService.hairLengthModifiers[length]
+                          .segments ?? [];
+                        track seg;
+                        let i = $index;
+                        let last = $last
+                      ) {
+                        <div class="time-segment-card">
+                          <div class="segment-header">
+                            <div class="segment-number">
+                              <i class="bi bi-clock"></i> Segmento {{ i + 1 }}
+                            </div>
+                            @if (
+                              (newService.hairLengthModifiers[length].segments
+                                ?.length || 0) > 0
+                            ) {
+                              <button
+                                type="button"
+                                class="btn-remove-segment"
+                                (click)="removeHairLengthSegment(length, i)"
+                              >
+                                <i class="bi bi-x"></i>
+                              </button>
+                            }
+                          </div>
+                          <div class="segment-fields">
+                            <div class="form-group compact">
+                              <label>Duración</label>
+                              <div class="number-input">
+                                <input
+                                  type="number"
+                                  [(ngModel)]="seg.duration"
+                                  [name]="'hairSegment' + length + i"
+                                  min="5"
+                                  step="5"
+                                  class="form-input small"
+                                />
+                                <span class="suffix">min</span>
+                              </div>
+                            </div>
+                            @if (!last) {
+                              <div class="form-group compact">
+                                <label>Pausa después</label>
+                                <div class="number-input">
+                                  <input
+                                    type="number"
+                                    [(ngModel)]="seg.breakAfter"
+                                    [name]="'hairSegmentBreak' + length + i"
+                                    min="0"
+                                    step="5"
+                                    class="form-input small"
+                                  />
+                                  <span class="suffix">min</span>
+                                </div>
+                                <small
+                                  >Tiempo de espera para otros clientes</small
+                                >
+                              </div>
+                            }
+                            @if (last) {
+                              <div class="form-group compact">
+                                <label>Pausa final</label>
+                                <div class="number-input disabled">
+                                  <input
+                                    type="number"
+                                    value="0"
+                                    disabled
+                                    class="form-input small"
+                                  />
+                                  <span class="suffix">min</span>
+                                </div>
+                                <small
+                                  >No hay pausa después del último
+                                  segmento</small
+                                >
+                              </div>
+                            }
+                          </div>
+                        </div>
+                      }
+                    </div>
+                    <!-- Botón para añadir segmento -->
+                    <button
+                      type="button"
+                      class="btn-add-segment"
+                      (click)="addHairLengthSegment(length)"
+                    >
+                      <i class="bi bi-plus-circle"></i> Añadir segmento
+                    </button>
+                    <!-- Resumen de tiempo -->
+                    @if (
+                      newService.hairLengthModifiers[length].segments?.length
+                    ) {
+                      <div class="time-summary">
+                        <div class="summary-card">
+                          <div class="summary-item">
+                            <span class="label">Tiempo total:</span>
+                            <span class="value"
+                              >{{
+                                newService.computeTotalTime(length)
+                              }}
+                              min</span
+                            >
+                          </div>
+                          @if (
+                            newService.computeTotalTime(length) -
+                              newService.getActiveTime(length) >
+                            0
+                          ) {
+                            <div class="summary-item">
+                              <span class="label">Tiempo de pausas:</span>
+                              <span class="value"
+                                >{{
+                                  newService.computeTotalTime(length) -
+                                    newService.getActiveTime(length)
+                                }}
+                                min</span
+                              >
+                            </div>
+                          }
+                        </div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
 
       <!-- Rango horario del servicio -->
-      <div class="form-group" *ngIf="useHourRange() && newService.hourRange">
-        <label>Rango horario del servicio</label>
-        <div class="hour-range">
-          <div class="form-group compact">
-            <label>Desde</label>
-            <input type="time" class="form-input" [(ngModel)]="newService.hourRange.start" name="hourRangeStart">
+      @if (useHourRange() && newService.hourRange) {
+        <div class="form-group">
+          <label>Rango horario del servicio</label>
+          <div class="hour-range">
+            <div class="form-group compact">
+              <label>Desde</label>
+              <input
+                type="time"
+                class="form-input"
+                [(ngModel)]="newService.hourRange.start"
+                name="hourRangeStart"
+              />
+            </div>
+            <span class="to-separator">a</span>
+            <div class="form-group compact">
+              <label>Hasta</label>
+              <input
+                type="time"
+                class="form-input"
+                [(ngModel)]="newService.hourRange.end"
+                name="hourRangeEnd"
+              />
+            </div>
           </div>
-          <span class="to-separator">a</span>
-          <div class="form-group compact">
-            <label>Hasta</label>
-            <input type="time" class="form-input" [(ngModel)]="newService.hourRange.end" name="hourRangeEnd">
-          </div>
+          <small class="help-text"
+            >Las citas de este servicio deberán empezar y terminar dentro de
+            este rango.</small
+          >
         </div>
-        <small class="help-text">Las citas de este servicio deberán empezar y terminar dentro de este rango.</small>
-      </div>
+      }
 
       <!-- Descripción -->
       <div class="form-group">
         <label>Descripción</label>
-        <textarea [(ngModel)]="newService.description" name="serviceDescription" placeholder="Descripción del servicio..." class="form-textarea"></textarea>
+        <textarea
+          [(ngModel)]="newService.description"
+          name="serviceDescription"
+          placeholder="Descripción del servicio..."
+          class="form-textarea"
+        ></textarea>
       </div>
 
-      <div class="form-actions" style="display:flex; gap:10px; align-items:center;">
-        <button type="submit" class="add-service-btn" [disabled]="isUploading()">
-          <i class="bi" [ngClass]="{
-            'bi-plus-circle': !isEditing() && !isUploading(),
-            'bi-save': isEditing() && !isUploading(),
-            'bi-hourglass-split': isUploading()
-          }"></i>
-          {{ isUploading() ? 'Subiendo...' : (isEditing() ? 'Guardar cambios' : 'Añadir Servicio') }}
+      <div
+        class="form-actions"
+        style="display: flex; gap: 10px; align-items: center"
+      >
+        <button
+          type="submit"
+          class="add-service-btn"
+          [disabled]="isUploading()"
+        >
+          <i
+            class="bi"
+            [ngClass]="{
+              'bi-plus-circle': !isEditing() && !isUploading(),
+              'bi-save': isEditing() && !isUploading(),
+              'bi-hourglass-split': isUploading(),
+            }"
+          ></i>
+          {{
+            isUploading()
+              ? 'Subiendo...'
+              : isEditing()
+                ? 'Guardar cambios'
+                : 'Añadir Servicio'
+          }}
         </button>
 
-        <button type="button" class="action-btn delete-btn" *ngIf="isEditing() && !isUploading()" (click)="cancelEditing()">
-          <i class="bi bi-x-circle"></i>
-          Cancelar
-        </button>
+        @if (isEditing() && !isUploading()) {
+          <button
+            type="button"
+            class="action-btn delete-btn"
+            (click)="cancelEditing()"
+          >
+            <i class="bi bi-x-circle"></i>
+            Cancelar
+          </button>
+        }
       </div>
     </form>
   </div>
@@ -276,85 +546,164 @@
   <div class="services-list">
     <h3>Servicios Actuales</h3>
     <div class="services-grid">
-      <div class="service-card" *ngFor="let service of services(); let i = index">
-        <div class="service-image" *ngIf="service.imageUrl">
-          <img [src]="service.imageUrl" [alt]="service.name">
-        </div>
-
-        <div class="service-content">
-          <div class="service-header">
-            <h4>{{ service.name }}</h4>
-          </div>
-
-          <!-- Mini resumen con botón de detalles -->
-          <div class="service-summary-row">
-            <div class="service-summary-chips">
-              <span class="chip chip-duration" *ngIf="!service.requiresHairLength" title="Duración total (incluye pausas)">{{ service.computeTotalTime() }} min</span>
-              <span class="chip chip-estimated" *ngIf="service.requiresHairLength" title="Rango estimado según longitud">{{ service.getEstimatedTimeRange() }}</span>
-              <span class="chip chip-hour" *ngIf="service.hourRange" title="Rango horario permitido"><i class="bi bi-clock"></i> {{ service.hourRange.start }}-{{ service.hourRange.end }}</span>
+      @for (service of services(); track service; let i = $index) {
+        <div class="service-card">
+          @if (service.imageUrl) {
+            <div class="service-image">
+              <img [src]="service.imageUrl" [alt]="service.name" />
             </div>
-            <button type="button"
-                    class="details-toggle"
-                    (click)="toggleDetails(i)"
-                    [attr.aria-expanded]="isDetailsExpanded(i)"
-                    [attr.aria-controls]="'serviceDetails' + i">
-              <i class="bi" [ngClass]="{ 'bi-chevron-down': !isDetailsExpanded(i), 'bi-chevron-up': isDetailsExpanded(i) }"></i>
-              <span class="toggle-label">Detalles</span>
-            </button>
-          </div>
-
-          <!-- Panel colapsable de detalles -->
-          <div [id]="'serviceDetails' + i" class="service-details-collapsible" [class.expanded]="isDetailsExpanded(i)">
-            <ng-container *ngIf="isDetailsExpanded(i)">
-              <!-- Detalles para servicio normal (sin longitudes) -->
-              <div class="details-section" *ngIf="!service.requiresHairLength">
-                <h5 class="details-title">Segmentos</h5>
-                <ul class="segments-list" *ngIf="service.timeSegments.length">
-                  <li *ngFor="let segment of service.timeSegments; let segIndex = index">
-                    <strong>Segmento {{ segIndex + 1 }}:</strong>
-                    {{ segment.duration }} min
-                    <span *ngIf="segment.breakAfter"> + {{ segment.breakAfter }} min pausa</span>
-                  </li>
-                </ul>
-                <div class="no-segments" *ngIf="!service.timeSegments.length">Sin segmentos definidos.</div>
-                <div class="total-line">
-                  <span>Activo: {{ service.getActiveTime() }} min</span>
-                  <span *ngIf="(service.computeTotalTime() - service.getActiveTime()) > 0">Pausas: {{ service.computeTotalTime() - service.getActiveTime() }} min</span>
-                  <span>Total: {{ service.computeTotalTime() }} min</span>
-                </div>
+          }
+          <div class="service-content">
+            <div class="service-header">
+              <h4>{{ service.name }}</h4>
+            </div>
+            <!-- Mini resumen con botón de detalles -->
+            <div class="service-summary-row">
+              <div class="service-summary-chips">
+                @if (!service.requiresHairLength) {
+                  <span
+                    class="chip chip-duration"
+                    title="Duración total (incluye pausas)"
+                    >{{ service.computeTotalTime() }} min</span
+                  >
+                }
+                @if (service.requiresHairLength) {
+                  <span
+                    class="chip chip-estimated"
+                    title="Rango estimado según longitud"
+                    >{{ service.getEstimatedTimeRange() }}</span
+                  >
+                }
+                @if (service.hourRange) {
+                  <span class="chip chip-hour" title="Rango horario permitido"
+                    ><i class="bi bi-clock"></i>
+                    {{ service.hourRange.start }}-{{
+                      service.hourRange.end
+                    }}</span
+                  >
+                }
               </div>
-              <!-- Detalles para servicio por longitud de pelo -->
-              <div class="details-section" *ngIf="service.requiresHairLength">
-                <h5 class="details-title">Longitudes</h5>
-                <div class="hair-length-summary">
-                  <div class="hair-length-item" *ngFor="let length of lengths">
-                    <ng-container *ngIf="service.hairLengthModifiers[length]">
-                      <span class="length-label">{{ lengthMap[length] }}:</span>
-                      <span class="length-time">{{ service.hairLengthModifiers[length].time }} min</span>
-                      <span class="length-segments" *ngIf="service.hairLengthModifiers[length].segments?.length">
-                        ({{ service.hairLengthModifiers[length].segments?.length }} segmentos)
-                      </span>
-                    </ng-container>
+              <button
+                type="button"
+                class="details-toggle"
+                (click)="toggleDetails(i)"
+                [attr.aria-expanded]="isDetailsExpanded(i)"
+                [attr.aria-controls]="'serviceDetails' + i"
+              >
+                <i
+                  class="bi"
+                  [ngClass]="{
+                    'bi-chevron-down': !isDetailsExpanded(i),
+                    'bi-chevron-up': isDetailsExpanded(i),
+                  }"
+                ></i>
+                <span class="toggle-label">Detalles</span>
+              </button>
+            </div>
+            <!-- Panel colapsable de detalles -->
+            <div
+              [id]="'serviceDetails' + i"
+              class="service-details-collapsible"
+              [class.expanded]="isDetailsExpanded(i)"
+            >
+              @if (isDetailsExpanded(i)) {
+                <!-- Detalles para servicio normal (sin longitudes) -->
+                @if (!service.requiresHairLength) {
+                  <div class="details-section">
+                    <h5 class="details-title">Segmentos</h5>
+                    @if (service.timeSegments.length) {
+                      <ul class="segments-list">
+                        @for (
+                          segment of service.timeSegments;
+                          track segment;
+                          let segIndex = $index
+                        ) {
+                          <li>
+                            <strong>Segmento {{ segIndex + 1 }}:</strong>
+                            {{ segment.duration }} min
+                            @if (segment.breakAfter) {
+                              <span> + {{ segment.breakAfter }} min pausa</span>
+                            }
+                          </li>
+                        }
+                      </ul>
+                    }
+                    @if (!service.timeSegments.length) {
+                      <div class="no-segments">Sin segmentos definidos.</div>
+                    }
+                    <div class="total-line">
+                      <span>Activo: {{ service.getActiveTime() }} min</span>
+                      @if (
+                        service.computeTotalTime() - service.getActiveTime() > 0
+                      ) {
+                        <span
+                          >Pausas:
+                          {{
+                            service.computeTotalTime() - service.getActiveTime()
+                          }}
+                          min</span
+                        >
+                      }
+                      <span>Total: {{ service.computeTotalTime() }} min</span>
+                    </div>
                   </div>
-                </div>
-                <div class="total-line range" *ngIf="service.getEstimatedTimeRange() as rng">Rango estimado: {{ rng }}</div>
-              </div>
-            </ng-container>
-          </div>
-
-          <p class="service-description">{{ service.description }}</p>
-          <div class="service-actions">
-            <button class="action-btn edit-btn" (click)="editService(i)">
-              <i class="bi bi-pencil"></i>
-              Editar
-            </button>
-            <button class="action-btn delete-btn" (click)="deleteService(i)">
-              <i class="bi bi-trash"></i>
-              Eliminar
-            </button>
+                }
+                <!-- Detalles para servicio por longitud de pelo -->
+                @if (service.requiresHairLength) {
+                  <div class="details-section">
+                    <h5 class="details-title">Longitudes</h5>
+                    <div class="hair-length-summary">
+                      @for (length of lengths; track length) {
+                        <div class="hair-length-item">
+                          @if (service.hairLengthModifiers[length]) {
+                            <span class="length-label"
+                              >{{ lengthMap[length] }}:</span
+                            >
+                            <span class="length-time"
+                              >{{
+                                service.hairLengthModifiers[length].time
+                              }}
+                              min</span
+                            >
+                            @if (
+                              service.hairLengthModifiers[length].segments
+                                ?.length
+                            ) {
+                              <span class="length-segments">
+                                ({{
+                                  service.hairLengthModifiers[length].segments
+                                    ?.length
+                                }}
+                                segmentos)
+                              </span>
+                            }
+                          }
+                        </div>
+                      }
+                    </div>
+                    @if (service.getEstimatedTimeRange(); as rng) {
+                      <div class="total-line range">
+                        Rango estimado: {{ rng }}
+                      </div>
+                    }
+                  </div>
+                }
+              }
+            </div>
+            <p class="service-description">{{ service.description }}</p>
+            <div class="service-actions">
+              <button class="action-btn edit-btn" (click)="editService(i)">
+                <i class="bi bi-pencil"></i>
+                Editar
+              </button>
+              <button class="action-btn delete-btn" (click)="deleteService(i)">
+                <i class="bi bi-trash"></i>
+                Eliminar
+              </button>
+            </div>
           </div>
         </div>
-      </div>
+      }
     </div>
   </div>
 </section>

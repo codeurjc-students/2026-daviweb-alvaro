@@ -1,7 +1,8 @@
 # Seguimiento del TFG (fases, horas, riesgos, decisiones)
 
 > **Memoria de trabajo** + fuente para el capítulo de metodología de la memoria y el Gantt. Actualízalo al cerrar cada
-> sesión relevante. Última actualización: **2026-10-31** (primera entidad sobre MongoDB, issues #5 y #7).
+> sesión relevante. Última actualización: **2026-12-15** (subida de Angular a la 21, #3, a la espera de PR; estado de fases revisado; reserva online
+> rota en la versión Firebase, ver riesgos).
 
 > **Repositorio del TFG:** [`codeurjc-students/2026-daviweb-alvaro`](https://github.com/codeurjc-students/2026-daviweb-alvaro)
 > — commit inicial `a2109d5`. Historial previo (206 commits) en el repo público
@@ -24,8 +25,8 @@
 |---|---|---|---|---|---|
 | 1 | Definición de funcionalidades y pantallas | 31 ago 2026 | 15 jul 2026 | **8 sep 2026** | ✅ **Cerrada.** README verificado contra el checklist del enunciado §3.2; wireframes y planteamiento validados por la tutoría; primer post del blog publicado; GitHub Project creado por la tutoría (el alumno no tiene permisos en la organización) |
 | 2 | Repositorio, pruebas, CI **y modernización de Angular** | 30 sep 2026 → **18 oct 2026** | 8 sep 2026 | — | 🟡 En curso. A 30 sep, sin avance técnico: backlog creado ese día (issues #2-#13) y objetivo movido al 18 oct. La adopción de APIs modernas de Angular pasa a la Fase 3 |
-| 3 | v0.1 — Básica sobre backend propio + Docker | 31 oct 2026 | — | — | ❌ |
-| 4 | v0.2 — Intermedia + **despliegue en Kubernetes** | 30 nov 2026 | — | — | ❌ |
+| 3 | v0.1 — Básica sobre backend propio + Docker | 31 oct 2026 | — | — | ❌ Sin iniciar; fecha objetivo superada |
+| 4 | v0.2 — Intermedia + **despliegue en Kubernetes** | 30 nov 2026 | — | — | ❌ Sin iniciar; fecha objetivo superada |
 | 5 | v1.0 — Avanzada + **despliegue continuo al clúster** | 22 dic 2026 | — | — | ❌ |
 | 6 | Memoria | 31 ene 2027 | — | — | ❌ |
 | 7 | Defensa | *convocatoria oficial* | — | — | ❌ |
@@ -45,6 +46,11 @@ Gantt sin explicación de las desviaciones no dice nada.
 >
 > **Actualización 2026-10-24:** el objetivo replanificado (18 oct) también se ha superado. Entre el 10 y el 24 de
 > octubre no hubo avance en la rama de la #5. Quedan #5/#7 (en curso), #6, #9, #10, #11, #3, #12 y #13.
+>
+> **Actualización 2026-12-15:** entre el 31 oct y el 23 nov se cerraron y llegaron a `main` #5, #6, #7, #8, #9, #10 y
+> #11. La #3 (subida de Angular) se hizo el 23 nov, pero se quedó sin commitear en la rama `upgrade-angular` hasta el
+> 15 dic: entre esas dos fechas no hubo avance. Para cerrar la fase quedan el PR de la #3, la #12 y la #13. Las fechas
+> objetivo de la Fase 3 (31 oct) y de la Fase 4 (30 nov) se han superado sin iniciarlas.
 
 > Curso 2026/2027. Alumno: **Álvaro Fuente González** · Grado en **Ingeniería del Software** · tutores **Óscar Soto
 > Sánchez** y **Natalia Madrueño Sierro**.
@@ -62,8 +68,9 @@ Gantt sin explicación de las desviaciones no dice nada.
 7. ~~**Decisión de despliegue (K8s) aprobada por la tutoría**~~ ✅ → **Sigue abierto:** si la URJC
    facilita **créditos cloud**. De la respuesta dependen el proveedor de clúster y el gasto (ver riesgos).
 8. **Fase 2** (en curso desde 2026-09-08, objetivo **18 oct**): ~~monorepo `frontend/` + `backend/` (#2)~~ ✅ → ~~NestJS
-   mínimo (#4)~~ ✅ → ~~Mongo + 1 entidad end-to-end (#5)~~ ✅ → OpenAPI (#6) → pruebas (~~#7~~ ✅, #8) → linter/Prettier (#9) → CI
-   (#10) → Docker mínimo (#11). En huecos: `ng update` (#3), README (#12), post del blog (#13).
+   mínimo (#4)~~ ✅ → ~~Mongo + 1 entidad end-to-end (#5)~~ ✅ → ~~OpenAPI (#6)~~ ✅ → ~~pruebas (#7, #8)~~ ✅ →
+   ~~linter/Prettier (#9)~~ ✅ → ~~CI (#10)~~ ✅ → ~~Docker mínimo (#11)~~ ✅. En huecos: `ng update` (#3, hecho, a la
+   espera de PR), README (#12), post del blog (#13).
 9. ~~**Issues de la Fase 2** en el Project~~ ✅ **2026-09-30**: 12 issues (#2-#13) en el milestone *Phase 2*, con
    criterios de aceptación y requisito de rúbrica. Las fases 3-5 se detallan al abrir cada una. Una rama y un PR por
    issue, con `Closes #n`.
@@ -89,8 +96,9 @@ Gantt sin explicación de las desviaciones no dice nada.
 | 2026-11-11 | 2 | #9: angular-eslint en el front, `no-console` en el back, Prettier compartido y línea base de infracciones heredadas | 1,5 |
 | 2026-11-11 | 2 | #10: workflow de CI en GitHub Actions (jobs de back y front, caché de npm, badge en el README) | 1 |
 | 2026-11-11 | 2 | #6: OpenAPI con `@nestjs/swagger` (plugin de CLI), script de exportación a `docs/api/`, Swagger UI en desarrollo y test e2e | 2 |
-| 2026-11-16 | 2 | #11: Dockerfile multi-etapa no-root del backend, Compose con MongoDB y volumen, verificación de health, persistencia y usuario | 1,5 |
 | 2026-11-16 | 2 | #8: Karma en Chrome headless para CI, `skipTests` retirado y 15 primeros tests del front (caso de uso, componente, utilidades y *value object*) | 2 |
+| 2026-11-16 | 2 | #11: Dockerfile multi-etapa no-root del backend, Compose con MongoDB y volumen, verificación de health, persistencia y usuario | 1,5 |
+| 2026-11-23 | 2 | #3: `ng update` de Angular 19 → 20 → 21 (un major cada vez), migraciones automáticas revisadas, compatibilidad de `@angular/fire`, `firebase`, `ngx-cookie-service` y `angular-eslint`, y verificación de build, lint y tests | 3 |
 
 ## Riesgos
 | Riesgo | Impacto | Mitigación |
@@ -99,6 +107,7 @@ Gantt sin explicación de las desviaciones no dice nada.
 | **La defensa depende de convocatorias oficiales de la URJC**, no es una fecha elegible | Medio | Consultar el calendario de convocatorias antes de comprometer la fecha de la Fase 7; el README ya la marca como orientativa. |
 | **Soporte técnico limitado del tutor en Node/NestJS/Mongo** (stack alternativo) | Alto | Tests sólidos + docs + este asistente + comunidad. Preparar dudas concretas para tutorías. |
 | Concurrencia de reservas (doble booking) | Alto | Transacciones Mongo / índice único `{tenantId,barberId,startAt}`. |
+| **Reserva online rota en la versión Firebase** (detectado el 2026-12-15). Las reglas de Firestore rechazan que un usuario sin sesión cree huecos reservados (`reservedSlots`), incluso con el `appointmentId` de una cita real, y la reserva siempre necesita crear al menos uno: ninguna se completa. El último hueco guardado en `development` es del 30 sep. No lo causa el código (falla igual en `main` y en `upgrade-angular`, y el flujo de reserva no ha cambiado desde entonces). Las reglas viven solo en la consola de Firebase, sin versionar. No se ha comprobado si se rechaza también la cita: probarlo dispara el SMS (`enableSms` activo en `development`). Si se acepta, cada intento deja una cita huérfana y envía el SMS | Alto | No se arregla en las reglas mientras ninguna peluquería real use Firebase: la capa se sustituye en la Fase 3. El backend crea la cita y sus huecos **en una sola transacción, validando en el servidor** (hoy son escrituras sueltas desde el navegador, el origen de las citas huérfanas y del riesgo de doble reserva). Mientras tanto: revisar el historial de reglas en la consola y borrar las citas huérfanas desde el panel. |
 | Alcance grande del SaaS vs tiempo del TFG | Medio | Priorizar por fases (básica→intermedia→avanzada); no reimplementar todo a la vez. |
 | SSR complica la imagen Docker única | Medio | Servir SPA compilada desde Nest para el artefacto; decidir en Fase 3. |
 | **Kubernetes es la optativa más cara en tiempo** (2 pts) y cae en el mes más corto (Fase 4, nov) junto con el panel de administración y los gráficos | Alto | Preparar el terreno en Fase 3 (imagen no-root, `/api/v1/health`, config 100 % por env) para que Fase 4 sea solo escribir manifiestos. Si aprieta: desplegar a mano en Fase 4 y dejar el **CD automatizado** (1 pt, prescindible) para Fase 5. |
@@ -128,6 +137,7 @@ Gantt sin explicación de las desviaciones no dice nada.
 | 15 | 2026-09-08 | **El clúster debe estar operativo en Fase 4**, aunque el enunciado sitúe K8s en Fase 5 | La release 0.2 tiene que quedar desplegada en un entorno distinto del de desarrollo (enunciado §6.1): si la plataforma elegida es Kubernetes, ese entorno **es** el clúster. En Fase 5 queda solo automatizar el despliegue y endurecerlo. |
 | 16 | 2026-09-30 | **Adopción de APIs modernas de Angular (signals, nuevo control de flujo, `inject()`) movida a la Fase 3**; en la Fase 2 queda solo la subida de versión | La cadena crítica es el backend: sin él no arranca la v0.1. La modernización no bloquea a nadie y se puede hacer en paralelo con la paridad funcional. |
 | 17 | 2026-10-02 | **Backend con las herramientas por defecto de NestJS 12**: Node 24, ESM, **Vitest + Supertest** en lugar de Jest y **oxlint** en lugar de ESLint | Es lo que genera la versión actual del framework y funciona sin configuración extra; Jest con ESM exige soporte experimental o volver a CommonJS. Vitest mantiene la API de Jest y el enunciado admite herramientas similares. El frontend sigue en Node 20 hasta su subida de versión (#3). |
+| 18 | 2026-11-23 | **Angular sube a la 21 y no a la 22 (última estable)** hasta retirar Firebase en la Fase 3 | `@angular/fire` (toda la capa `infrastructure/firebase/`) solo soporta hasta Angular 21 (peer `@angular/core ^21.2`). Forzar la 22 con `--legacy-peer-deps` arriesgaba roturas en auth/Firestore/Storage que no se pueden probar sin Firebase real. La 22 es un bump casi gratis una vez sustituido por `infrastructure/http/`. Para ser compatible con `@angular/fire` 21 también se subió `firebase` a la 12. El frontend pasa a Node 24 (misma versión que el backend). |
 
 ## Índice de posts del blog (Medium, EN)
 | Fecha | Título | URL | Release |

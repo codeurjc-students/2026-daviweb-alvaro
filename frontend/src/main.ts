@@ -8,7 +8,7 @@ import { appConfig } from './app/app.config';
 
 import { setLogLevel, LogLevel } from '@angular/fire';
 
-import { LOCALE_ID } from '@angular/core';
+import { LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
 import { registerLocaleData } from '@angular/common';
 import localeEs from '@angular/common/locales/es';
 
@@ -21,6 +21,7 @@ registerLocaleData(localeEs);
 bootstrapApplication(AppComponent, {
   ...appConfig,
   providers: [
+    provideZoneChangeDetection(),
     ...(appConfig.providers || []),
     { provide: LOCALE_ID, useValue: 'es-ES' },
     provideFirebaseApp(() => initializeApp(environment.firebaseConfig)),

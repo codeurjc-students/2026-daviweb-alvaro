@@ -1,7 +1,30 @@
-import { Component, Input, forwardRef, OnInit, signal, computed } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { ControlValueAccessor, NG_VALUE_ACCESSOR, NG_VALIDATORS, Validator, AbstractControl, ValidationErrors, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { parsePhoneNumber, isValidPhoneNumber, CountryCode, getCountries, getCountryCallingCode, AsYouType } from 'libphonenumber-js';
+import {
+  Component,
+  Input,
+  forwardRef,
+  OnInit,
+  signal,
+  computed,
+} from '@angular/core';
+
+import {
+  ControlValueAccessor,
+  NG_VALUE_ACCESSOR,
+  NG_VALIDATORS,
+  Validator,
+  AbstractControl,
+  ValidationErrors,
+  FormsModule,
+  ReactiveFormsModule,
+} from '@angular/forms';
+import {
+  parsePhoneNumber,
+  isValidPhoneNumber,
+  CountryCode,
+  getCountries,
+  getCountryCallingCode,
+  AsYouType,
+} from 'libphonenumber-js';
 
 export interface CountryInfo {
   code: CountryCode;
@@ -13,23 +36,25 @@ export interface CountryInfo {
 @Component({
   selector: 'app-phone-input',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule],
+  imports: [FormsModule, ReactiveFormsModule],
   templateUrl: './phone-input.component.html',
   styleUrls: ['./phone-input.component.scss'],
   providers: [
     {
       provide: NG_VALUE_ACCESSOR,
       useExisting: forwardRef(() => PhoneInputComponent),
-      multi: true
+      multi: true,
     },
     {
       provide: NG_VALIDATORS,
       useExisting: forwardRef(() => PhoneInputComponent),
-      multi: true
-    }
-  ]
+      multi: true,
+    },
+  ],
 })
-export class PhoneInputComponent implements ControlValueAccessor, Validator, OnInit {
+export class PhoneInputComponent
+  implements ControlValueAccessor, Validator, OnInit
+{
   @Input() label = '';
   @Input() required = false;
   @Input() placeholder = '600 123 456';
@@ -43,10 +68,10 @@ export class PhoneInputComponent implements ControlValueAccessor, Validator, OnI
   countries: CountryInfo[] = [];
 
   // Callbacks
-  onChange = (value: string | null) => { };
-  onTouched = () => { };
+  onChange = (value: string | null) => {};
+  onTouched = () => {};
 
-  constructor() { }
+  constructor() {}
 
   ngOnInit() {
     this.countries = this.getCountryList();
@@ -63,7 +88,7 @@ export class PhoneInputComponent implements ControlValueAccessor, Validator, OnI
     try {
       const phoneNumber = parsePhoneNumber(value);
       if (phoneNumber) {
-        this.selectedCountry = phoneNumber.country as CountryCode || 'ES';
+        this.selectedCountry = (phoneNumber.country as CountryCode) || 'ES';
         // National format removes the +34 part usually
         this.displayValue = phoneNumber.formatNational();
       } else {
@@ -95,11 +120,12 @@ export class PhoneInputComponent implements ControlValueAccessor, Validator, OnI
     }
 
     // Si hay valor, validamos si es un número real
-    if (!isValidPhoneNumber(value, this.selectedCountry)) { // Pasamos el país seleccionado por defecto para validar locales
+    if (!isValidPhoneNumber(value, this.selectedCountry)) {
+      // Pasamos el país seleccionado por defecto para validar locales
       // Una comprobacion extra por si acaso el value es full E.164
       try {
         if (isValidPhoneNumber(value)) return null;
-      } catch (e) { }
+      } catch (e) {}
 
       return { invalidPhoneNumber: true };
     }
@@ -118,7 +144,9 @@ export class PhoneInputComponent implements ControlValueAccessor, Validator, OnI
         asYouType.input(this.displayValue);
         const num = asYouType.getNumber();
         return !num || !num.isValid();
-      } catch (e) { return true }
+      } catch (e) {
+        return true;
+      }
     }
     return false;
   }
@@ -144,7 +172,10 @@ export class PhoneInputComponent implements ControlValueAccessor, Validator, OnI
 
     try {
       // Combine Country + Number to produce E.164
-      const phoneNumber = parsePhoneNumber(this.displayValue, this.selectedCountry);
+      const phoneNumber = parsePhoneNumber(
+        this.displayValue,
+        this.selectedCountry,
+      );
       if (phoneNumber) {
         this.onChange(phoneNumber.format('E.164'));
       } else {
@@ -161,11 +192,11 @@ export class PhoneInputComponent implements ControlValueAccessor, Validator, OnI
 
   private getCountryList(): CountryInfo[] {
     const codes = getCountries();
-    const list: CountryInfo[] = codes.map(code => ({
+    const list: CountryInfo[] = codes.map((code) => ({
       code,
       name: code, // Can use a proper display name lib if needed
       callingCode: getCountryCallingCode(code),
-      flag: this.getFlagEmoji(code)
+      flag: this.getFlagEmoji(code),
     }));
 
     // Sort: ES first, then by name
@@ -180,7 +211,7 @@ export class PhoneInputComponent implements ControlValueAccessor, Validator, OnI
     const codePoints = countryCode
       .toUpperCase()
       .split('')
-      .map(char => 127397 + char.charCodeAt(0));
+      .map((char) => 127397 + char.charCodeAt(0));
     return String.fromCodePoint(...codePoints);
   }
 }

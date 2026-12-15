@@ -535,7 +535,7 @@ en la **Escuela Técnica Superior de Ingeniería Informática (ETSII)** de la **
 
 | Ámbito | Tecnología |
 |---|---|
-| Frontend | Angular 19 · TypeScript · SCSS |
+| Frontend | Angular 21 · TypeScript · SCSS |
 | Arquitectura | Clean Architecture (dominio · aplicación · infraestructura · presentación) |
 | Backend | Firebase (Firestore · Authentication · Storage · Cloud Functions) |
 

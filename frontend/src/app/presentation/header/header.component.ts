@@ -1,15 +1,20 @@
-import { ChangeDetectionStrategy, Component, inject, PLATFORM_ID } from "@angular/core";
-import { CommonModule, isPlatformBrowser, NgOptimizedImage } from "@angular/common";
-import { BusinessStateService } from "@presentation/shared/business-state.service";
-import { ScrollService } from "@presentation/shared/scroll.service";
-import { SaasConfigService } from "src/app/config/saas-config.service";
+import {
+  ChangeDetectionStrategy,
+  Component,
+  inject,
+  PLATFORM_ID,
+} from '@angular/core';
+import { isPlatformBrowser, NgOptimizedImage } from '@angular/common';
+import { BusinessStateService } from '@presentation/shared/business-state.service';
+import { ScrollService } from '@presentation/shared/scroll.service';
+import { SaasConfigService } from 'src/app/config/saas-config.service';
 
 @Component({
-  selector: "app-header",
-  templateUrl: "./header.component.html",
-  styleUrls: ["./header.component.scss"],
+  selector: 'app-header',
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.scss'],
   standalone: true,
-  imports: [CommonModule, NgOptimizedImage],
+  imports: [NgOptimizedImage],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {

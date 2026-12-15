@@ -1,5 +1,5 @@
-import { Injectable, Inject, PLATFORM_ID, makeStateKey, TransferState } from '@angular/core';
-import { isPlatformBrowser, DOCUMENT } from '@angular/common';
+import { Injectable, Inject, PLATFORM_ID, makeStateKey, TransferState, DOCUMENT } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Firestore, doc, getDoc } from '@angular/fire/firestore';
 import { TenantConfig } from '../domain/saas/tenant.config';
 import { SAAS_CONFIG } from './saas.config'; // Fallback/Initial config

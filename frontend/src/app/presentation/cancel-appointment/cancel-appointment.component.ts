@@ -1,6 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { AppointmentActionService } from '@application/appointments/appointment-action.service';
 import { Appointment } from '@domain/appointments';
@@ -18,7 +18,7 @@ type CancelStatus =
 @Component({
   selector: 'app-cancel-appointment',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './cancel-appointment.component.html',
   styleUrl: './cancel-appointment.component.scss',
 })

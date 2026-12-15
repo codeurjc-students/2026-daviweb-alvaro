@@ -9,7 +9,7 @@ import {
   computed,
   effect,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import {
   ReactiveFormsModule,
   FormBuilder,
@@ -55,7 +55,7 @@ type EditableAppointment = Partial<Appointment>;
 @Component({
   selector: 'app-appointment-management',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, PhoneInputComponent],
+  imports: [ReactiveFormsModule, PhoneInputComponent],
   templateUrl: './appointment-management.component.html',
   styleUrls: ['./appointment-management.component.scss'],
 })
@@ -90,10 +90,10 @@ export class AppointmentManagementComponent
 
   // Blacklist data
   private blacklist$ = this.getBlacklistUseCase.execute().pipe(
-    catchError(err => {
+    catchError((err) => {
       console.error('Error loading blacklist:', err);
       return of([]);
-    })
+    }),
   );
   private blacklist = toSignal(this.blacklist$, { initialValue: [] });
 
@@ -104,9 +104,11 @@ export class AppointmentManagementComponent
 
   // 3. ID de cita seleccionada
   public selectedAppointmentId = signal<string | null>(null);
-  
+
   // Barbers
-  public barbers = computed(() => this.businessState.barberSettings()?.barbers ?? []);
+  public barbers = computed(
+    () => this.businessState.barberSettings()?.barbers ?? [],
+  );
 
   // --- Filtering State ---
   public searchQuery = signal<string>('');
@@ -115,11 +117,11 @@ export class AppointmentManagementComponent
 
   // --- Computed State ---
   public allowBarberSelection = computed(
-    () => this.businessState.barberSettings()?.barberSelection ?? false
+    () => this.businessState.barberSettings()?.barberSelection ?? false,
   );
 
   private readonly servicesByName = computed(
-    () => new Map(this.services().map((s) => [s.name, s] as const))
+    () => new Map(this.services().map((s) => [s.name, s] as const)),
   );
 
   public appointmentViews = computed<AppointmentView[]>(() => {
@@ -159,7 +161,7 @@ export class AppointmentManagementComponent
     return all
       .filter((a) => a.dateISO === iso)
       .sort((x, y) =>
-        (x.timeNormalized || '').localeCompare(y.timeNormalized || '')
+        (x.timeNormalized || '').localeCompare(y.timeNormalized || ''),
       );
   });
 
@@ -185,7 +187,7 @@ export class AppointmentManagementComponent
 
       const startMinutes = TimeUtils.timeToMinutes(appointment.timeNormalized);
       const segments = service.getTimeSegmentsForLength(
-        appointment.hairLengthChoice as any
+        appointment.hairLengthChoice as any,
       );
 
       let currentMinutes = startMinutes;
@@ -231,7 +233,7 @@ export class AppointmentManagementComponent
     if (availability.isAvailable && availability.intervals) {
       availability.intervals.forEach((interval) => {
         availableHours.push(
-          ...TimeUtils.hoursRangeFromOpenClose(interval.open, interval.close)
+          ...TimeUtils.hoursRangeFromOpenClose(interval.open, interval.close),
         );
       });
     }
@@ -343,7 +345,7 @@ export class AppointmentManagementComponent
 
   private navigateDate(days: number) {
     const targetDate = new Date(
-      this.selectedDate().getTime() + days * 24 * 3600 * 1000
+      this.selectedDate().getTime() + days * 24 * 3600 * 1000,
     );
     const availableDate = this.findNearestAvailableDay(targetDate, days > 0);
     this.selectedDate.set(availableDate);
@@ -352,7 +354,7 @@ export class AppointmentManagementComponent
 
   private findNearestAvailableDay(
     startDate: Date,
-    searchForward: boolean
+    searchForward: boolean,
   ): Date {
     const currentDate = new Date(startDate);
     let attempts = 0;
@@ -422,7 +424,7 @@ export class AppointmentManagementComponent
     const service = this.ensureServiceInstance(appointment.service);
     if (!service) return '30min';
     return `${service.computeTotalTime(
-      appointment.hairLengthChoice as any
+      appointment.hairLengthChoice as any,
     )}min`;
   }
 
@@ -430,17 +432,14 @@ export class AppointmentManagementComponent
     const service = this.ensureServiceInstance(appointment.service);
     if (!service) return 1;
     const totalMinutes = service.computeTotalTime(
-      appointment.hairLengthChoice as any
+      appointment.hairLengthChoice as any,
     );
     return Math.ceil(totalMinutes / 30);
   }
 
   // Helpers de visualización
 
-  findReservations(
-    list: AppointmentView[],
-    hour: string
-  ): AppointmentView[] {
+  findReservations(list: AppointmentView[], hour: string): AppointmentView[] {
     const slotMinutes = TimeUtils.timeToMinutes(hour);
 
     return list.filter((a) => {
@@ -450,7 +449,7 @@ export class AppointmentManagementComponent
       if (!service) return false;
 
       const segments = service.getTimeSegmentsForLength(
-        a.hairLengthChoice as any
+        a.hairLengthChoice as any,
       );
       let current = startMinutes;
 
@@ -466,7 +465,7 @@ export class AppointmentManagementComponent
 
   findReservation(
     list: AppointmentView[],
-    hour: string
+    hour: string,
   ): AppointmentView | undefined {
     return this.findReservations(list, hour)[0];
   }
@@ -477,7 +476,7 @@ export class AppointmentManagementComponent
 
   findBreakSlot(
     list: AppointmentView[],
-    hour: string
+    hour: string,
   ): { appointment: AppointmentView; breakInfo: any } | undefined {
     const slotMinutes = TimeUtils.timeToMinutes(hour);
 
@@ -488,7 +487,7 @@ export class AppointmentManagementComponent
       if (!service) continue;
 
       const segments = service.getTimeSegmentsForLength(
-        appointment.hairLengthChoice as any
+        appointment.hairLengthChoice as any,
       );
       let current = startMinutes;
 
@@ -515,7 +514,7 @@ export class AppointmentManagementComponent
   isMainAppointmentSlot(
     dayList: AppointmentView[],
     hour: string,
-    appointment: AppointmentView
+    appointment: AppointmentView,
   ): boolean {
     return appointment.timeNormalized === hour;
   }
@@ -577,10 +576,7 @@ export class AppointmentManagementComponent
     this.editedAppointment = {
       ...appointment,
       hairLengthChoice: appointment.hairLengthChoice as
-        | 'short'
-        | 'medium'
-        | 'long'
-        | undefined,
+        'short' | 'medium' | 'long' | undefined,
     };
     this.selectedAppointmentId.set(appointment.id || null);
     this.editForm.patchValue({
@@ -612,7 +608,7 @@ export class AppointmentManagementComponent
     try {
       const formData = this.editForm.value;
       const serviceInstance = this.services().find(
-        (s) => s.name === formData.serviceId
+        (s) => s.name === formData.serviceId,
       );
 
       const [y, m, d] = formData.date.split('-').map(Number);
@@ -627,13 +623,13 @@ export class AppointmentManagementComponent
         formData.name,
         formData.phone,
         formData.barberId,
-        formData.hairLength || null
+        formData.hairLength || null,
       );
 
       if (this.isEditing && this.editedAppointment?.id) {
         await this.updateAppointmentUseCase.execute(
           this.editedAppointment.id,
-          appointmentDomain
+          appointmentDomain,
         );
         this.toast.success('Cita actualizada correctamente');
       } else {
@@ -718,7 +714,7 @@ export class AppointmentManagementComponent
 
   getStrikesForPhone(phone: string | null | undefined): number {
     if (!phone) return 0;
-    const entry = this.blacklist().find(e => e.phone === phone);
+    const entry = this.blacklist().find((e) => e.phone === phone);
     return entry?.strikeCount || 0;
   }
 
@@ -727,43 +723,54 @@ export class AppointmentManagementComponent
     if (!settings?.barberSelection) {
       return 1;
     }
-  
+
     const barbers = this.barbers();
-    const activeBarbers = barbers.filter(b => b.isAvailable);
-    
+    const activeBarbers = barbers.filter((b) => b.isAvailable);
+
     if (activeBarbers.length === 0) return 1;
 
     const date = this.selectedDate();
     const dayIndex = date.getDay(); // 0 Sun, 1 Mon...
-    const dayNames = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+    const dayNames = [
+      'Domingo',
+      'Lunes',
+      'Martes',
+      'Miércoles',
+      'Jueves',
+      'Viernes',
+      'Sábado',
+    ];
     const currentDayName = dayNames[dayIndex];
 
     let workingCount = 0;
     const minutes = TimeUtils.timeToMinutes(time);
 
     for (const barber of activeBarbers) {
-        // Usar horario personalizado o global
-        const scheduleToUse = (barber.schedule && barber.schedule.length > 0) 
-            ? barber.schedule 
-            : this.businessState.rawSchedule();
-            
-        const daySchedule = scheduleToUse.find(d => d.name === currentDayName);
-        
-        if (daySchedule && !daySchedule.closed) {
-           const works = daySchedule.intervals.some(interval => {
-               const start = TimeUtils.timeToMinutes(interval.open);
-               const end = TimeUtils.timeToMinutes(interval.close);
-               return minutes >= start && minutes < end;
-           });
-           if (works) workingCount++;
-        }
+      // Usar horario personalizado o global
+      const scheduleToUse =
+        barber.schedule && barber.schedule.length > 0
+          ? barber.schedule
+          : this.businessState.rawSchedule();
+
+      const daySchedule = scheduleToUse.find((d) => d.name === currentDayName);
+
+      if (daySchedule && !daySchedule.closed) {
+        const works = daySchedule.intervals.some((interval) => {
+          const start = TimeUtils.timeToMinutes(interval.open);
+          const end = TimeUtils.timeToMinutes(interval.close);
+          return minutes >= start && minutes < end;
+        });
+        if (works) workingCount++;
+      }
     }
-    
+
     return workingCount;
   }
 
   getRange(n: number): number[] {
-    return Array(Math.max(0, n)).fill(0).map((x, i) => i);
+    return Array(Math.max(0, n))
+      .fill(0)
+      .map((x, i) => i);
   }
 
   get selectedServiceRequiresHairLength(): boolean {
@@ -795,7 +802,7 @@ export class AppointmentManagementComponent
       service.hairLengthModifiers,
       service.imageUrl,
       service.id,
-      service.hourRange
+      service.hourRange,
     );
   }
 
@@ -813,7 +820,7 @@ export class AppointmentManagementComponent
       if (!this.calendarBody?.nativeElement) return;
       const hour = time.split(':')[0] + ':00';
       const el = this.calendarBody.nativeElement.querySelector(
-        `[data-hour="${hour}"]`
+        `[data-hour="${hour}"]`,
       );
       el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }, 100);
@@ -832,7 +839,7 @@ export class AppointmentManagementComponent
         this.selectedDetail?.nativeElement?.scrollIntoView({
           behavior: 'smooth',
         }),
-      100
+      100,
     );
   }
 
@@ -842,7 +849,7 @@ export class AppointmentManagementComponent
         this.editFormContainer?.nativeElement?.scrollIntoView({
           behavior: 'smooth',
         }),
-      100
+      100,
     );
   }
 }
