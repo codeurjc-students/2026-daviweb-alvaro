@@ -506,13 +506,27 @@ combinación de negocio, profesional e instante de inicio.
 | Recurso | Enlace |
 |---|---|
 | **Blog de desarrollo** (Medium, inglés) | [Phase 1: defining the product and studying the competition](https://medium.com/@alvarofuenteg/phase-1-defining-the-product-and-studying-the-competition-641178c6dedd) — se publicará una entrada por fase y por versión liberada. |
-| **GitHub Project (Kanban)** | [Tablero del proyecto](https://github.com/orgs/codeurjc-students/projects) — gestión de las tareas del TFG organizadas por fase. |
-
-<!-- TODO: sustituir el enlace del Project por su URL directa (github.com/orgs/codeurjc-students/projects/<n>)
-     en cuanto la tutoría la facilite; ahora apunta al listado de la organización. -->
+| **GitHub Project (Kanban)** | [Tablero del proyecto](https://github.com/orgs/codeurjc-students/projects/53) — gestión de las tareas del TFG organizadas por fase. |
+| **Integración continua** | [Workflow de CI](https://github.com/codeurjc-students/2026-daviweb-alvaro/actions/workflows/ci.yml) — lint, pruebas y build de backend y frontend en cada PR a `main`. |
+| **API REST (OpenAPI)** | [`docs/api/openapi.json`](docs/api/openapi.json) — Swagger UI en `/api/v1/docs` en desarrollo. |
 
 Además, el estado detallado del trabajo —fases, registro de horas, riesgos y decisiones técnicas— se mantiene
 actualizado en [`docs/tfg/seguimiento.md`](docs/tfg/seguimiento.md).
+
+### Índice de la documentación
+
+| Carpeta o fichero | Contenido |
+|---|---|
+| [`docs/tfg/`](docs/tfg/README.md) | Documentación del TFG: [estado del arte](docs/tfg/estado-del-arte.md), [arquitectura objetivo](docs/tfg/arquitectura-objetivo.md), [estándares técnicos](docs/tfg/estandares-tecnicos.md), [estado frente a la rúbrica](docs/tfg/estado-vs-rubrica.md), [seguimiento](docs/tfg/seguimiento.md) y [glosario](docs/tfg/glosario.md). |
+| [`docs/tfg/blog/`](docs/tfg/blog/README.md) | Fuentes de los posts del blog y cómo publicarlos en Medium. |
+| [`docs/tfg/images/`](docs/tfg/images/) | Capturas de la aplicación y wireframes de las pantallas nuevas. |
+| [`docs/api/`](docs/api/openapi.json) | Especificación OpenAPI de la API, generada con `npm run openapi`. |
+| [`docs/SRS.md`](docs/SRS.md) | Especificación de requisitos del software (IEEE 830). |
+| [`docs/vision-producto-y-requisitos-funcionales.md`](docs/vision-producto-y-requisitos-funcionales.md) | Visión del producto y requisitos funcionales. |
+| [`docs/Multi-appointments.md`](docs/Multi-appointments.md) | Diseño del sistema de reservas multi-barbero (patrón Strategy). |
+| [`docs/informe-rama-sms-sender.md`](docs/informe-rama-sms-sender.md) | Informe del envío de SMS al crear una cita. |
+| [`docs/epicas-export-backups-analytics.md`](docs/epicas-export-backups-analytics.md) | Épicas de exportación, copias de seguridad y analítica. |
+| [`docs/legal/`](docs/legal/) | Plantillas de aviso legal y política de privacidad. |
 
 ---
 
