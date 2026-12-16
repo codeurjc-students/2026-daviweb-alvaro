@@ -1,5 +1,5 @@
-<!-- DRAFT: not published yet. When it goes live on Medium, put the URL here, in the README (Seguimiento section)
-     and in the blog index of docs/tfg/seguimiento.md. -->
+<!-- Published on Medium:
+     https://medium.com/@alvarofuenteg/phase-2-a-monorepo-a-first-backend-slice-and-a-ci-pipeline-e8305bd82add -->
 
 # Phase 2: a monorepo, a first backend slice and a CI pipeline
 

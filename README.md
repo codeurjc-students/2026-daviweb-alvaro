@@ -53,10 +53,10 @@ quede ninguna de las dos mitades de la aplicación en su estado original.
 | **Paginación** en todos los listados de la API y de la interfaz | No iniciado |
 | **Despliegue en la nube** de las versiones publicadas, sobre Kubernetes | No iniciado |
 
-> **Estado actual del proyecto:** **Fase 1 cerrada el 8 de septiembre de 2026**; en curso la **Fase 2**. Se han
-> definido los objetivos funcionales y técnicos, el modelo de entidades, los permisos y el plan de trabajo aquí
-> recogidos, pero **no se ha comenzado la implementación de ninguno de los objetivos del TFG listados en la tabla
-> anterior.**
+> **Estado actual del proyecto:** **Fase 1 cerrada el 8 de septiembre de 2026** y **Fase 2 cerrada el 16 de
+> diciembre de 2026**. Hay monorepo, un backend NestJS con MongoDB y una primera entidad (`services`) con su API
+> documentada en OpenAPI, pruebas, integración continua, imagen Docker y Angular 21. **Aún no se han implementado las
+> reservas, la autenticación ni el resto de entidades sobre el backend propio**: son el objetivo de la Fase 3.
 
 La viabilidad de esta migración se sustenta en que la aplicación existente está construida siguiendo **Clean
 Architecture**: las capas de dominio y de aplicación son independientes de la tecnología de persistencia, por lo que
@@ -505,7 +505,7 @@ combinación de negocio, profesional e instante de inicio.
 
 | Recurso | Enlace |
 |---|---|
-| **Blog de desarrollo** (Medium, inglés) | [Phase 1: defining the product and studying the competition](https://medium.com/@alvarofuenteg/phase-1-defining-the-product-and-studying-the-competition-641178c6dedd) — se publicará una entrada por fase y por versión liberada. |
+| **Blog de desarrollo** (Medium, inglés) | [Phase 1: defining the product and studying the competition](https://medium.com/@alvarofuenteg/phase-1-defining-the-product-and-studying-the-competition-641178c6dedd) · [Phase 2: a monorepo, a first backend slice and a CI pipeline](https://medium.com/@alvarofuenteg/phase-2-a-monorepo-a-first-backend-slice-and-a-ci-pipeline-e8305bd82add) — se publicará una entrada por fase y por versión liberada. |
 | **GitHub Project (Kanban)** | [Tablero del proyecto](https://github.com/orgs/codeurjc-students/projects/53) — gestión de las tareas del TFG organizadas por fase. |
 | **Integración continua** | [Workflow de CI](https://github.com/codeurjc-students/2026-daviweb-alvaro/actions/workflows/ci.yml) — lint, pruebas y build de backend y frontend en cada PR a `main`. |
 | **API REST (OpenAPI)** | [`docs/api/openapi.json`](docs/api/openapi.json) — Swagger UI en `/api/v1/docs` en desarrollo. |
