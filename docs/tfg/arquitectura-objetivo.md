@@ -12,7 +12,7 @@
 [ Angular SPA (frontend/) ]  ──REST /api/v1──►  [ NestJS (backend/) ]  ──►  [ MongoDB ]
                                                      │
                                                      ├─ Auth JWT (guards)
-                                                     ├─ Imágenes: GridFS / MinIO (SDK S3)
+                                                     ├─ Imágenes: binario en MongoDB (ADR 22)
                                                      └─ SMS: adapter Mocean (evento al crear cita)
 ```
 - **Monolito con API REST** + **SPA que la consume** + **Docker/Compose**. Imagen **única**: Nest sirve el build de
@@ -75,7 +75,7 @@ repositorio) **no se tocan**. La migración es:
 |---|---|---|
 | Firestore `hairdressers/{tenantId}/appointments/...` | Colección `appointments` con campo **`tenantId`** + índices compuestos | Multi-tenant por campo, no por BD. Índice `{tenantId, startAt}`. |
 | Auth + Custom Claims (`role`, `tenantId`) | **JWT** con payload `{sub, role, tenantId}` + **guards** `JwtAuthGuard`/`RolesGuard`/`TenantGuard` | Contraseña admin en config/env cifrada (lo pide la rúbrica). |
-| Storage (galería, fotos) | **GridFS** (imágenes en Mongo, simple para entornos restringidos) o **MinIO** (SDK S3, para cloud) | La rúbrica sugiere imágenes en BD; MinIO permite migrar a S3 sin cambiar código. |
+| Storage (galería, fotos) | **Binario en una colección de MongoDB** + `GET /api/v1/images/{id}` (ADR 22) | La rúbrica pide imágenes en BD. GridFS solo compensa por encima de 16 MB por fichero y MinIO añadiría un servicio más en Compose y en el clúster. |
 | Cloud Function trigger `onCreate(appointment)` → SMS | Servicio Nest: al crear cita, emite evento (`EventEmitter`/cola) → `SmsService` (reusa **MoceanAdapter**) | Mantener el patrón Adapter; SMS sigue siendo intercambiable. |
 | Hosting / SSR | **Docker**: Nest sirve `frontend/dist` estático, desplegado en **Kubernetes** | HTTPS terminado en el `Ingress` (cert-manager). |
 | Hosting multi-tenant por subdominio (Firebase Hosting) | **Ingress** con host wildcard `*.dominio` + certificado wildcard (DNS-01) | Sin wildcard no hay multi-tenancy en producción. |
@@ -109,11 +109,13 @@ Strategy Pattern (Global vs Multi-Barbero), multi-tenant + theming, feature flag
 features a **básica / intermedia / avanzada** en [`seguimiento.md`](seguimiento.md).
 
 ## 7. Decisiones técnicas a cerrar pronto
-- **SSR vs imagen única:** la rúbrica quiere **una imagen** (Angular estático servido por Nest). El SSR actual complica
-  el contenedor. **Recomendación:** para el artefacto Docker del TFG, servir la SPA compilada (sin SSR) desde Nest; si
-  quieres conservar SSR, justificarlo. Decidir en Fase 3.
-- **Concurrencia de reservas:** dos clientes reservando el mismo hueco a la vez. En Mongo → **transacciones** (requiere
-  replica set) o índice único sobre `{tenantId, barberId, startAt}`. Es un **riesgo real** y **gran material de memoria**.
+- ~~**SSR vs imagen única**~~ → **decidido (ADR 21):** sin SSR; Nest sirve la SPA compilada.
+- ~~**Concurrencia de reservas**~~ → **decidido (ADR 20):** transacción (Mongo como *replica set*) que además escribe un
+  contador en el documento del profesional o del negocio, para que dos reservas simultáneas choquen. La transacción
+  sola no basta: con aislamiento por *snapshot*, dos inserciones de documentos distintos no entran en conflicto. **Gran
+  material de memoria.**
+- **Disponibilidad en el servidor** → **decidido (ADR 19):** el algoritmo vive en `GET /api/v1/availability` y la
+  reserva lo revalida; el front deja de calcularlo.
 - **Tiempo real:** las suscripciones live de Firestore (RxJS) se sustituyen por request/response + polling o
   **WebSocket** puntual (p. ej. refresco del calendario admin). No es obligatorio; decidir por coste/beneficio.
 - **Datos de ejemplo:** seed de Mongo con datos representativos (peluquería demo) al arrancar (lo pide la rúbrica).

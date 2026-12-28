@@ -1,12 +1,16 @@
 # Estado vs rúbrica (gap analysis vivo)
 
 > **Memoria de trabajo del proyecto.** Léelo al empezar cada sesión para orientarte barato; **actualízalo al terminar**.
-> Estados: ❌ no hecho · 🟡 parcial / en curso · ✅ hecho. Última actualización: **2026-12-16** (cierre de la Fase 2).
+> Estados: ❌ no hecho · 🟡 parcial / en curso · ✅ hecho. Última actualización: **2026-12-16** (cierre de la Fase 2 e
+> inicio de la Fase 3).
 > Fase 2 — repositorio, pruebas, CI y subida de Angular: **cerrada el 2026-12-16** (objetivo original 30 sep,
 > replanificado al 18 oct; +77 días sobre el original, ver `seguimiento.md`). En `main`: monorepo (#2), subida a
 > Angular 21 (#3), backend NestJS base (#4), entidad `services` sobre MongoDB con sus pruebas (#5, #7), OpenAPI (#6),
 > pruebas del front (#8), linter (#9), CI (#10), Docker (#11), README con índice de `docs/` (#12) y post del blog (#13).
-> **Siguiente: Fase 3** (v0.1 sobre el backend propio), sin iniciar y con la fecha objetivo (31 oct) superada.
+> **Fase 3 en curso desde el 2026-12-16** (v0.1 sobre el backend propio): backlog de 23 issues (#26-#48) cargado en el
+> Project y decisiones de arquitectura tomadas (ADR 19-25 en `seguimiento.md`). Se empieza por #26 (auth), #27 (seed),
+> #44 (imagen Docker) y #45 (entrega continua). Pendiente: replanificar el calendario con la tutoría (la fecha
+> objetivo, 31 oct, está superada).
 
 ## Resumen rápido
 El SaaS funcional está muy avanzado (Angular + Firebase), pero **el TFG exige lo que aún no hay**: backend propio
@@ -20,7 +24,7 @@ que ya se cumplen requisitos "difíciles" (algoritmo avanzado, tecnología compl
 | ≥4 entidades relacionadas (una = Usuario) | 1 | ✅ | Sobran entidades; documentar modelo. |
 | 3 roles (anónimo/registrado/admin) | 3 | 🟡 | **Definidos y documentados** en README (matriz de permisos). Implementado solo `owner`; falta construir el rol "registrado". |
 | Permisos/propiedad (ownership) | 3 | 🟡 | Reforzar en backend (service). |
-| Subida de imágenes | 3 | 🟡 | Galería existe (Firebase Storage) → migrar a GridFS/MinIO. |
+| Subida de imágenes | 3 | 🟡 | Galería existe (Firebase Storage). **Decidido (ADR 22):** binario en una colección de MongoDB, servido por `GET /api/v1/images/{id}`; primero las fotos de los profesionales (Fase 3), la galería en la Fase 4. |
 | Gráficos (charts) | 4 | ❌ | Implementar dashboard de analítica (KPIs día/hora). |
 | Tecnología complementaria | 3-5 | ✅ | SMS (Mocean) ya cuenta. |
 | Algoritmo / consulta avanzada | 3 | ✅ | Disponibilidad multi-barbero (Strategy). Documentar. |
@@ -33,7 +37,7 @@ que ya se cumplen requisitos "difíciles" (algoritmo avanzado, tecnología compl
 | Gráficos (charts) — *definición* | 1 | ✅ | 5 gráficos especificados en README con su tipo. Implementación en Fase 4. |
 | Blog (Medium, EN) | 1-5 | 🟡 | **Primer post publicado el 2026-09-08** ([Phase 1](https://medium.com/@alvarofuenteg/phase-1-defining-the-product-and-studying-the-competition-641178c6dedd)), enlazado desde el README. **Segundo post publicado el 2026-12-16** ([Phase 2](https://medium.com/@alvarofuenteg/phase-2-a-monorepo-a-first-backend-slice-and-a-ci-pipeline-e8305bd82add)), también enlazado. Falta una entrada por cada fase/release restante; fuente y flujo de publicación en [`blog/README.md`](blog/README.md). |
 | Gantt + horas reales | 1-6 | 🟡 | Registro de horas y tabla de fases (inicio/cierre real + desviaciones) vivos en `seguimiento.md`. Falta el Gantt final de la memoria. |
-| GitHub Flow + Issues + Projects (Kanban) | 2 | 🟡 | **Repo del TFG operativo** (`codeurjc-students/2026-daviweb-alvaro`). Regla de ramas `add-x`/`fix-x` + PR ya en `CLAUDE.md`. **Project creado por la tutoría** ([#53](https://github.com/orgs/codeurjc-students/projects/53)); milestones de las fases 2-5 y etiquetas creados; **backlog de la Fase 2 cargado el 2026-09-30** (issues #2-#13, en *Todo*). URL pegada en el README (#12). Desde la Fase 2 se trabaja con una rama + PR por issue (`Closes #n`); queda comprobar que las tarjetas del Project se mueven con ellas. |
+| GitHub Flow + Issues + Projects (Kanban) | 2 | 🟡 | **Repo del TFG operativo** (`codeurjc-students/2026-daviweb-alvaro`). Regla de ramas `add-x`/`fix-x` + PR ya en `CLAUDE.md`. **Project creado por la tutoría** ([#53](https://github.com/orgs/codeurjc-students/projects/53)); milestones de las fases 2-5 y etiquetas creados; **backlog de la Fase 2 cargado el 2026-09-30** (issues #2-#13, en *Todo*). URL pegada en el README (#12). Desde la Fase 2 se trabaja con una rama + PR por issue (`Closes #n`). **Comprobado el 2026-12-16:** el Project añade solo las issues nuevas y las de la Fase 2 están en *Done*. **Backlog de la Fase 3 cargado el 2026-12-16** (#26-#48, milestone *Phase 3*). |
 
 ## Optativas elegidas
 | Parte | Pts | Fase | Estado | Notas |
@@ -52,6 +56,6 @@ que ya se cumplen requisitos "difíciles" (algoritmo avanzado, tecnología compl
 | Linter + Prettier | ✅ | Backend: oxlint (`no-explicit-any` y `no-console` en error) + Prettier. Front: angular-eslint 19 con `any`/`console` prohibidos; las 260 infracciones heredadas (96 `console`, 48 `any`…) se rastrean en `frontend/eslint-suppressions.json` y solo pueden bajar. Única subida justificada: angular-eslint 21 (#3) estrena `prefer-inject`, que añade 51 supresiones de código ya existente (253 → 304) y marca exactamente lo que hay que migrar a `inject()` en Fase 3. Prettier compartido; el front aún no está reformateado. |
 | Sin `console.log` (logging lib) | 🟡 | Funciones usan emojis en logs; cambiar a logger. |
 | Capas desacopladas | ✅ | Clean Architecture ya aplicada. |
-| Docker / Compose | ✅ | `backend/Dockerfile` multi-etapa (Node 24 alpine, usuario `node`, solo dependencias de producción) y `docker-compose.yml` en la raíz con backend + `mongo:8.2` (volumen con nombre, *healthcheck*). Configuración solo por variables de entorno (`.env.example`). `/api/v1/health` responde en el contenedor (requisito de las *probes* de K8s). Falta el frontend en Compose (decisión SSR/Nest en Fase 3). |
+| Docker / Compose | 🟡 | `backend/Dockerfile` multi-etapa (Node 24 alpine, usuario `node`, solo dependencias de producción) y `docker-compose.yml` en la raíz con backend + `mongo:8.2` (volumen con nombre, *healthcheck*). Configuración solo por variables de entorno (`.env.example`). `/api/v1/health` responde en el contenedor (requisito de las *probes* de K8s). Falta en la Fase 3 (enunciado §5.4): una sola imagen con la SPA servida por Nest, sin SSR (ADR 21), HTTPS en el 443 (ADR 23), Mongo como *replica set* de un nodo (ADR 20) y los ficheros en `docker/`. |
 | Manifiestos Kubernetes | ❌ | Crear `k8s/` (base + overlays dev/prod). |
 | CI/CD (Actions) | 🟡 | `.github/workflows/ci.yml`: en cada PR a `main`, jobs separados de back (lint, unitarias, e2e, build) y front (lint, build) con caché de npm, y badge en el README. Los tests del front también corren en CI; falta el CD (Fase 5). |
